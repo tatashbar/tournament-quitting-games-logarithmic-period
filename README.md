@@ -1,8 +1,11 @@
 # Logarithmic-Period Approximation in Tournament Quitting Games
 
-Tohid Atashbar. Version v1.0, 10 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.1, 10 December 2026. Not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25039623 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25039624 .
+
+Changes from version 1.0. Version 1.1 adds the credit to the earlier note named in the summary below: in three
+places of Section 2 of the paper and in the reference list. No statement, proof, number or program was changed.
 
 
 ## What this is
@@ -23,7 +26,10 @@ equilibrium in independent strategies. For every game in a concentric ball of ra
 for tournaments in which three players beat one another cyclically and every other player is beaten by at least
 two of the three, the paper constructs a periodic profile with period at most 3(N+1) whose regret, against
 arbitrary unilateral deviations, is at most (3/10) 4^(-N) at every phase, for every integer N >= 0. So a period
-of order log(1/epsilon) is enough for regret epsilon. The three players take turns; a balance condition fixes
+of order log(1/epsilon) is enough for regret epsilon. An earlier note in the public repository
+elazarg/UniformEquilibrium (folder math/exports, 18 November 2026) states, for a four-player table and an open family of tables near it, periodic profiles with a period of order log(1/epsilon) when the regret and the distance of the payoff from a fixed target are at most epsilon, with a lower bound of that order for such profiles; those tables are
+outside the tournament class of this paper, and the proofs of the note were not verified here. The three players
+take turns; a balance condition fixes
 the total probability with which each quits during its turn, and a geometric subdivision of the turn makes an
 immediate quit unprofitable at every date of the turn except its opening date. At the centre of each ball the regret is exactly 4^(-(N+1)) for N >= 1. For Solan's family with bonus epsilon in (0,1) the same construction gives regret
 at most epsilon^(N+1)/(1+epsilon)^N with period at most 3(N+1). Within the three-block profiles that have the
