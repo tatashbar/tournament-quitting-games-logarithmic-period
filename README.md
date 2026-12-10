@@ -14,7 +14,7 @@ approximate equilibria in fifteen four-player games. Each part can be read on it
 parts, with a link to the repository of each (paper, programs and saved outputs), is at
 https://github.com/tatashbar/tatashbar/blob/main/REPOSITORIES.md (section Quitting games).
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.25039623 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.25059781 . Version 1.0: https://doi.org/10.5281/zenodo.25039624 .
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25039623 (all versions). Version 1.2: https://doi.org/10.5281/zenodo.25068356 . Version 1.1: https://doi.org/10.5281/zenodo.25059781 . Version 1.0: https://doi.org/10.5281/zenodo.25039624 .
 
 Changes from version 1.0. Version 1.1 adds the credit to the earlier note named in the summary below: in three
 places of Section 2 of the paper and in the reference list. No statement, proof, number or program was changed.
