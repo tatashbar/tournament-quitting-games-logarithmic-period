@@ -2,7 +2,7 @@
 
 Tohid Atashbar. Version v1.1, 10 December 2026. Not yet peer reviewed.
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.25039623 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25039624 .
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25039623 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.25059781 . Version 1.0: https://doi.org/10.5281/zenodo.25039624 .
 
 Changes from version 1.0. Version 1.1 adds the credit to the earlier note named in the summary below: in three
 places of Section 2 of the paper and in the reference list. No statement, proof, number or program was changed.
