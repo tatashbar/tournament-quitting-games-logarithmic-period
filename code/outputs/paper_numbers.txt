@@ -1,0 +1,197 @@
+Section 3 and Theorem 1: the radius
+  r_3: 1/50   (paper: 1/50)   agrees
+  r_4: 1/50   (paper: 1/50)   agrees
+  r_5: 5/364   (paper: 5/364)   agrees
+  r_6: 5/484   (paper: 5/484)   agrees
+  r_n = 5/(120n - 236) for n = 5..1000: True   (paper: True)   agrees
+  first n with r_n < 1/50 (the cap 1/(8 ell_n) binds from there on): 5   (paper: 5)   agrees
+  1/r_n - 24n for n = 5..1000 (one constant, so r_n decreases like 1/(24n)): (-236/5)   (paper: (-236/5))   agrees
+
+Lemma 1: balanced totals
+  Solan's family (L = 2, m = 1): a_j: 2   (paper: 2)   agrees
+    A: 8   (paper: 8)   agrees
+    q_j: (1/2, 1/2, 1/2)   (paper: (1/2, 1/2, 1/2))   agrees
+  Gamma_3: q_j = 1 - 1/ell_n: (21/31, 21/31, 21/31)   (paper: (21/31, 21/31, 21/31))   agrees
+  Gamma_4: q_j = 1 - 1/ell_n: (51/61, 51/61, 51/61)   (paper: (51/61, 51/61, 51/61))   agrees
+  Gamma_5: q_j = 1 - 1/ell_n: (81/91, 81/91, 81/91)   (paper: (81/91, 81/91, 81/91))   agrees
+  q_j at Gamma_3: 21/31   (paper: 21/31)   agrees
+  q_j at Gamma_4: 51/61   (paper: 51/61)   agrees
+  A = 1 (L = m = 1): no balanced totals: True   (paper: True)   agrees
+  determinant of the equations x_j - x_{j+1}/a_j = 1 equals 1 - 1/A (200 random a): True   (paper: True)   agrees
+
+Proposition 1: the special case
+  factor 1 + m_*/u_* with u_* = 3/10, m_* = 9/10: 4   (paper: 4)   agrees
+
+Corollary 1: Solan's family G_eps (L = 2, m = 1, u = eps, pair loser -1), factor 1 + 1/eps
+  eps = 1/10: regret for N = 0..5: (1/20, 1/110, 1/1210, 1/13310, 1/146410, 1/1610510); period <= 3(N+1) and regret <= eps*min{1/2, (eps/(1+eps))^N}: agrees (equal to the bound: True)
+  eps = 1/4: regret for N = 0..5: (1/8, 1/20, 1/100, 1/500, 1/2500, 1/12500); period <= 3(N+1) and regret <= eps*min{1/2, (eps/(1+eps))^N}: agrees (equal to the bound: True)
+  eps = 3/10: regret for N = 0..5: (3/20, 9/130, 27/1690, 81/21970, 243/285610, 729/3712930); period <= 3(N+1) and regret <= eps*min{1/2, (eps/(1+eps))^N}: agrees (equal to the bound: True)
+  eps = 1/2: regret for N = 0..5: (1/4, 1/6, 1/18, 1/54, 1/162, 1/486); period <= 3(N+1) and regret <= eps*min{1/2, (eps/(1+eps))^N}: agrees (equal to the bound: True)
+  eps = 9/10: regret for N = 0..5: (9/20, 81/190, 729/3610, 6561/68590, 59049/1303210, 531441/24760990); period <= 3(N+1) and regret <= eps*min{1/2, (eps/(1+eps))^N}: agrees (equal to the bound: True)
+  (G_eps as defined in the paper; with 7, 5, 3 in place of the rewards of three quitters, d_i and a player
+   outside a quitting pair, which the paper says do not enter, the regrets are the same)
+  eps = 1/4, delta = 10^-6: N = ceil(log_5(eps/delta)): 8
+    period: 27 <= 27 (paper's bound)   agrees
+    regret: 1/1562500 <= 1/1000000 (paper's bound)   agrees
+  eps = 0 (the game of Flesch, Thuijsman and Vrieze), one date per block, probability 1/2: regret: 0   (paper: 0)   agrees
+
+Remark 3: equal steps at Gamma_4 (u = 1/4, q = 51/61)
+  equal increments of the mass, M = 1: regret: 51/244 >= 51/244 (paper's bound)   agrees
+  equal increments of the mass, M = 2: regret: 51/488 >= 51/488 (paper's bound)   agrees
+  equal increments of the mass, M = 5: regret: 51/1220 >= 51/1220 (paper's bound)   agrees
+  equal increments of the mass, M = 10: regret: 51/2440 >= 51/2440 (paper's bound)   agrees
+  51/(244 eps) at eps = 10^-9: 12750000000/61 >= 200000000 (paper's bound)   agrees
+  geometric subdivision, eps = 3/10: N + 1 = 1 dates per block; 4^(N-1) <= (3/10)/eps, that is N + 1 <= log_4(u*/eps) + 2: True   (paper: True)   agrees
+  geometric subdivision, eps = 1/1000: N + 1 = 6 dates per block; 4^(N-1) <= (3/10)/eps, that is N + 1 <= log_4(u*/eps) + 2: True   (paper: True)   agrees
+  geometric subdivision, eps = 1/1000000000: N + 1 = 16 dates per block; 4^(N-1) <= (3/10)/eps, that is N + 1 <= log_4(u*/eps) + 2: True   (paper: True)   agrees
+
+Proposition 2: lower bound with balanced totals (base rho = 1 + m/u = 5 at Gamma_n)
+  rho_j at Gamma_n: 5   (paper: 5)   agrees
+  period 3(N+1) <= 3 log_4(3/(10 eps)) + 6 for eps = 3/10, 1/10, 10^-3, 10^-6, 10^-9, 10^-12: True   (paper: True)   agrees
+  120 blocks of 40 balanced profiles at Gamma_4 with random masses: smallest 5^M_j / (1 + m q/eps): 1 >= 1 (paper's bound)   agrees
+  Gamma_4, schedule c' = min(q, c + (m c + eps(1-c))/u) for 10^-3: 5 dates per block, regret: 1/1000 <= 1/1000 (paper's bound)   agrees
+    5^5 against 1 + m q/eps: 3125 >= 51061/61 (paper's bound)   agrees
+  Gamma_4, schedule c' = min(q, c + (m c + eps(1-c))/u) for 10^-6: 9 dates per block, regret: 1/1000000 <= 1/1000000 (paper's bound)   agrees
+    5^9 against 1 + m q/eps: 1953125 >= 51000061/61 (paper's bound)   agrees
+  Gamma_4, schedule c' = min(q, c + (m c + eps(1-c))/u) for 10^-9: 13 dates per block, regret: 1/1000000000 <= 1/1000000000 (paper's bound)   agrees
+    5^13 against 1 + m q/eps: 1220703125 >= 51000000061/61 (paper's bound)   agrees
+
+Remark 4: Gamma_3 (L = 31/10, m = 1, u = 1/4), one date per block
+  balanced totals: 21/31   (paper: 21/31)   agrees
+  totals 21/31: regret at every phase: 21/124   (paper: 21/124)   agrees
+    1 + q/eps (Proposition 2 with equality: 5^1): 5   (paper: 5)   agrees
+  totals 3/5: x, y, z: (4/65, 2/13, 49/26)   (paper: (4/65, 2/13, 49/26))   agrees
+    x', y', z' (suprema over plans): (6/35, 6/35, 27/14)   (paper: (6/35, 6/35, 27/14))   agrees
+    never quitting pays x', y', z': True   (paper: True)   agrees
+    regrets x'-x, y'-y, z'-z: (10/91, 8/455, 4/91)   (paper: (10/91, 8/455, 4/91))   agrees
+    regret at every phase (all players): 10/91   (paper: 10/91)   agrees
+    10/91 < 21/124: True   (paper: True)   agrees
+    payoff of quitting at the opening of the block of the player it beats: (1/4)(3/5): 3/20   (paper: 3/20)   agrees
+    2/13 > 3/20: True   (paper: True)   agrees
+    (3/5)(31/10) in the equation for z': 93/50   (paper: 93/50)   agrees
+    contraction factor (2/5)^2: 4/25   (paper: 4/25)   agrees
+    1 + (21/31)(91/10): 2221/310   (paper: 2221/310)   agrees
+    2221/310 > 7: True   (paper: True)   agrees
+
+Theorem 1(b): constants of the proof
+  31/10 - 1/25 > 26/25: True   (paper: True)   agrees
+  largest eta_n/ell_n over n = 3..400: 2/155   (paper: 2/155)   agrees
+  2/155 < 1/75: True   (paper: True)   agrees
+  (74/75)(24/25)^2/(76/75)^2: 7992/9025   (paper: 7992/9025)   agrees
+  7992/9025 > 3/4: True   (paper: True)   agrees
+  every inequality of the proof, n = 3..400: True   (paper: True)   agrees
+  u* = 1/4 + eta_n, largest over n: 29/100   (paper: 29/100)   agrees
+  29/100 < 3/10: True   (paper: True)   agrees
+  m_* = 1 - eta_n, smallest over n: 24/25   (paper: 24/25)   agrees
+  1 + (24/25)/(29/100): 125/29   (paper: 125/29)   agrees
+    > 4: True   (paper: True)   agrees
+
+Remark 5: the number L_-(alpha + alpha^2) - m_+ with eta = 1/25
+  n = 5: 60286/5221225   (paper: 60286/5221225)   agrees
+  n = 6: -100514/9211225   (paper: -100514/9211225)   agrees
+  n = 6..2000: L_- alpha < 1 - eta, L_- alpha^2 < (1-eta)^2/ell_n <= (576/625)(10/121) < 2 eta, and the number is negative: True   (paper: True)   agrees
+
+Table 2: margins of (T1), (T2), (T3) and of the outsider condition on the box of the proof of Theorem 1
+  n = 3: eta_n, (T1), (T2), (T3), L_-(alpha+alpha^2)-m_+: (1/25, 1963/3850, 61/100, 101/50, 111886/616225)   (paper: (1/25, 1963/3850, 61/100, 101/50, 111886/616225))   agrees
+  n = 4: eta_n, (T1), (T2), (T3), L_-(alpha+alpha^2)-m_+: (1/25, 3809/7700, 31/25, 199/50, 131086/2356225)   (paper: (1/25, 3809/7700, 31/25, 199/50, 131086/2356225))   agrees
+  n = 5: eta_n, (T1), (T2), (T3), L_-(alpha+alpha^2)-m_+: (5/182, 684891/1275274, 3677/1820, 5451/910, 132464165/3139028438)   (paper: (5/182, 684891/1275274, 3677/1820, 5451/910, 132464165/3139028438))   agrees
+  n = 6: eta_n, (T1), (T2), (T3), L_-(alpha+alpha^2)-m_+: (5/242, 180193/322102, 1688/605, 4838/605, 445030715/13013039138)   (paper: (5/242, 180193/322102, 1688/605, 4838/605, 445030715/13013039138))   agrees
+  C = 1 + eta, chi = (125 - 200 eta)/231, kappa = ell + 1 - 2 eta - (n-2)(5/4 + 2 eta), n = 3..300: True   (paper: True)   agrees
+  Corollary B box, n = 3: margins: (77/230, 3/10, 19/10)   (paper: (77/230, 3/10, 19/10))   agrees
+  Corollary B box, n = 4: margins: (77/230, 4/5, 19/5)   (paper: (77/230, 4/5, 19/5))   agrees
+  Corollary B box, n = 5: margins: (77/230, 13/10, 57/10)   (paper: (77/230, 13/10, 57/10))   agrees
+  Corollary B box, n = 6: margins: (77/230, 9/5, 38/5)   (paper: (77/230, 9/5, 38/5))   agrees
+  Corollary B box, n = 7: margins: (77/230, 23/10, 19/2)   (paper: (77/230, 23/10, 19/2))   agrees
+  Corollary B box, n = 8: margins: (77/230, 14/5, 57/5)   (paper: (77/230, 14/5, 57/5))   agrees
+  Corollary B box, n = 9: margins: (77/230, 33/10, 133/10)   (paper: (77/230, 33/10, 133/10))   agrees
+  margins on the box of Theorem 1 at least those of Corollary B, n = 3..300: True   (paper: True)   agrees
+  the box of Theorem 1 lies inside the box of Corollary B, n = 3..300: True   (paper: True)   agrees
+  the two boxes have the same centre (the game Gamma_n): True   (paper: True)   agrees
+  for eta = 1/25 the w-interval equals [1/50, 1/10]: (1/50, 1/10)   (paper: (1/50, 1/10))   agrees
+  w_- = 3/50 - eta >= 1/50 and d_i <= -1 + eta < 0, n = 3..300: True   (paper: True)   agrees
+
+Remark 6: tournaments with a qualifying triangle (enumeration of all labelled tournaments)
+  n = 3: largest number of qualifying triangles in one tournament: 1   (paper: 1)   agrees
+  n = 3: with a qualifying triangle, enumeration against the formula: 2   (paper: 2)   agrees
+  n = 3: every player has an attacker, enumeration against the formula: 2   (paper: 2)   agrees
+  n = 3: a qualifying triangle implies that every player has an attacker: True   (paper: True)   agrees
+  n = 3: (not in the paper) tournaments with no source and no sink: 2; of these, with a qualifying triangle: 2
+  n = 4: largest number of qualifying triangles in one tournament: 1   (paper: 1)   agrees
+  n = 4: with a qualifying triangle, enumeration against the formula: 32   (paper: 32)   agrees
+  n = 4: every player has an attacker, enumeration against the formula: 32   (paper: 32)   agrees
+  n = 4: number with a qualifying triangle: 32   (paper: 32)   agrees
+  n = 4: number in which every player has an attacker: 32   (paper: 32)   agrees
+  n = 4: a qualifying triangle implies that every player has an attacker: True   (paper: True)   agrees
+  n = 4: (not in the paper) tournaments with no source and no sink: 24; of these, with a qualifying triangle: 24
+  n = 5: largest number of qualifying triangles in one tournament: 1   (paper: 1)   agrees
+  n = 5: with a qualifying triangle, enumeration against the formula: 640   (paper: 640)   agrees
+  n = 5: every player has an attacker, enumeration against the formula: 704   (paper: 704)   agrees
+  n = 5: number with a qualifying triangle: 640   (paper: 640)   agrees
+  n = 5: number in which every player has an attacker: 704   (paper: 704)   agrees
+  n = 5: a qualifying triangle implies that every player has an attacker: True   (paper: True)   agrees
+  n = 5: (not in the paper) tournaments with no source and no sink: 544; of these, with a qualifying triangle: 480
+  n = 6: largest number of qualifying triangles in one tournament: 1   (paper: 1)   agrees
+  n = 6: with a qualifying triangle, enumeration against the formula: 20480   (paper: 20480)   agrees
+  n = 6: every player has an attacker, enumeration against the formula: 26624   (paper: 26624)   agrees
+  n = 6: a qualifying triangle implies that every player has an attacker: True   (paper: True)   agrees
+  n = 6: (not in the paper) tournaments with no source and no sink: 22400; of these, with a qualifying triangle: 16640
+  For n = 4 the paper's definition (a directed triangle that beats every outsider at least twice)
+  gives 32 tournaments; 24 of them have no source and no sink (the set used by triangle_profile.py and
+  triangle_regret_check.py), and in the other 8 the outsider is beaten by all three players (a sink).
+
+Proposition 3: exact regret at Gamma_n for every tournament with a qualifying triangle
+  n = 3, all 2 tournaments, factor 4, N = 1: period (6) (paper: 6); regret: 1/16   (paper: 1/16)   agrees
+  n = 3, all 2 tournaments, factor 4, N = 2: period (9) (paper: 9); regret: 1/64   (paper: 1/64)   agrees
+  n = 3, all 2 tournaments, factor 4, N = 3: period (12) (paper: 12); regret: 1/256   (paper: 1/256)   agrees
+  n = 3, all 2 tournaments, factor 4, N = 4: period (15) (paper: 15); regret: 1/1024   (paper: 1/1024)   agrees
+  n = 3, all 2 tournaments, factor 4, N = 5: period (18) (paper: 18); regret: 1/4096   (paper: 1/4096)   agrees
+  n = 3, all 2 tournaments, factor 4, N = 6: period (21) (paper: 21); regret: 1/16384   (paper: 1/16384)   agrees
+  n = 3, all 2 tournaments, factor 4, N = 7: period (24) (paper: 24); regret: 1/65536   (paper: 1/65536)   agrees
+  n = 3, all 2 tournaments, factor 4, N = 8: period (27) (paper: 27); regret: 1/262144   (paper: 1/262144)   agrees
+  n = 3, all 2 tournaments, N = 0: regret (1/4)(1 - 1/ell_n): 21/124   (paper: 21/124)   agrees
+  n = 4, all 32 tournaments, factor 4, N = 1: period (6) (paper: 6); regret: 1/16   (paper: 1/16)   agrees
+  n = 4, all 32 tournaments, factor 4, N = 2: period (9) (paper: 9); regret: 1/64   (paper: 1/64)   agrees
+  n = 4, all 32 tournaments, factor 4, N = 3: period (12) (paper: 12); regret: 1/256   (paper: 1/256)   agrees
+  n = 4, all 32 tournaments, factor 4, N = 4: period (15) (paper: 15); regret: 1/1024   (paper: 1/1024)   agrees
+  n = 4, all 32 tournaments, factor 4, N = 5: period (18) (paper: 18); regret: 1/4096   (paper: 1/4096)   agrees
+  n = 4, all 32 tournaments, factor 4, N = 6: period (21) (paper: 21); regret: 1/16384   (paper: 1/16384)   agrees
+  n = 4, all 32 tournaments, factor 4, N = 7: period (24) (paper: 24); regret: 1/65536   (paper: 1/65536)   agrees
+  n = 4, all 32 tournaments, factor 4, N = 8: period (27) (paper: 27); regret: 1/262144   (paper: 1/262144)   agrees
+  n = 4, all 32 tournaments, N = 0: regret (1/4)(1 - 1/ell_n): 51/244   (paper: 51/244)   agrees
+  n = 5, all 640 tournaments, factor 4, N = 1: period (6) (paper: 6); regret: 1/16   (paper: 1/16)   agrees
+  n = 5, all 640 tournaments, factor 4, N = 2: period (9) (paper: 9); regret: 1/64   (paper: 1/64)   agrees
+  n = 5, all 640 tournaments, factor 4, N = 3: period (12) (paper: 12); regret: 1/256   (paper: 1/256)   agrees
+  n = 5, all 640 tournaments, factor 4, N = 4: period (15) (paper: 15); regret: 1/1024   (paper: 1/1024)   agrees
+  n = 5, all 640 tournaments, factor 4, N = 5: period (18) (paper: 18); regret: 1/4096   (paper: 1/4096)   agrees
+  n = 5, all 640 tournaments, factor 4, N = 6: period (21) (paper: 21); regret: 1/16384   (paper: 1/16384)   agrees
+  n = 5, all 640 tournaments, factor 4, N = 7: period (24) (paper: 24); regret: 1/65536   (paper: 1/65536)   agrees
+  n = 5, all 640 tournaments, factor 4, N = 8: period (27) (paper: 27); regret: 1/262144   (paper: 1/262144)   agrees
+  n = 5, all 640 tournaments, N = 0: regret (1/4)(1 - 1/ell_n): 81/364   (paper: 81/364)   agrees
+  Gamma_4, N = 15, all 32 tournaments: (period, regret): ((48, 1/4294967296))   (paper: ((48, 1/4294967296)))   agrees
+  4^-16: 1/4294967296   (paper: 1/4294967296)   agrees
+  smallest q_j = 1 - 1/ell_n over n = 3..300: 21/31   (paper: 21/31)   agrees
+
+Table 3: periods for regret at most eps at every phase
+  eps = 10^-3: every game of the ball, Gamma_4 factor 4, lower bound: (18, 15, 15)   (paper: (18, 15, 15))   agrees
+  eps = 10^-6: every game of the ball, Gamma_4 factor 4, lower bound: (33, 30, 27)   (paper: (33, 30, 27))   agrees
+  eps = 10^-9: every game of the ball, Gamma_4 factor 4, lower bound: (48, 45, 39)   (paper: (48, 45, 39))   agrees
+  eps = 10^-12: every game of the ball, Gamma_4 factor 4, lower bound: (63, 60, 54)   (paper: (63, 60, 54))   agrees
+  (the Gamma_4 column uses the exact regret (1/4)4^-N of Proposition 3; every N here is at least 1)
+
+Not stated in the paper (computed for information; not compared)
+  Remark 4 with the block total 3/5 in place of q: 1 + (3/5)(91/10): 323/50
+  Remark 6, n = 6: with a qualifying triangle; every player has an attacker: (20480, 26624)
+  Gamma_4, factor 5, N = 1, all 32 tournaments: (period, regret); (1/4)5^-N = 1/20: ((6, 1/20))
+  Gamma_4, factor 5, N = 2, all 32 tournaments: (period, regret); (1/4)5^-N = 1/100: ((9, 1/100))
+  Gamma_4, factor 5, N = 3, all 32 tournaments: (period, regret); (1/4)5^-N = 1/500: ((12, 1/500))
+  Gamma_4, factor 5, N = 4, all 32 tournaments: (period, regret); (1/4)5^-N = 1/2500: ((15, 1/2500))
+  Gamma_4, factor 5, N = 5, all 32 tournaments: (period, regret); (1/4)5^-N = 1/12500: ((18, 1/12500))
+  Gamma_4, factor 5, N = 6, all 32 tournaments: (period, regret); (1/4)5^-N = 1/62500: ((21, 1/62500))
+  Gamma_4, factor 5, N = 7, all 32 tournaments: (period, regret); (1/4)5^-N = 1/312500: ((24, 1/312500))
+  Gamma_4, factor 5, N = 8, all 32 tournaments: (period, regret); (1/4)5^-N = 1/1562500: ((27, 1/1562500))
+  Table 3, eps = 10^-3: period at Gamma_4 with the factor 5: 15
+  Table 3, eps = 10^-6: period at Gamma_4 with the factor 5: 27
+  Table 3, eps = 10^-9: period at Gamma_4 with the factor 5: 42
+  Table 3, eps = 10^-12: period at Gamma_4 with the factor 5: 54
+
+All computed numbers agree with the values stated in the paper.

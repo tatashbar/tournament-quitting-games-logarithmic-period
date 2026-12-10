@@ -1,0 +1,8 @@
+{
+  "examples": 24,
+  "four_player_midpoint": "n4-center-N15",
+  "four_player_midpoint_regret": "1/4294967296",
+  "max_bound_ratio": "29/30",
+  "player_phase_checks": 3762,
+  "status": "PASS"
+}

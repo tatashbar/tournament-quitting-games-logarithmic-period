@@ -1,0 +1,3 @@
+PASS 24 labeled orientations with unique qualifying triangle, 96 payoff tables
+48-stage midpoint regret 1/4294967296; outsider coefficient margin 131086/2356225
+maximum regret times 4^N by payoff table: {'midpoint': '1/4', 'all_low': '21/100', 'all_high': '29/100', 'staggered': '29/100'}

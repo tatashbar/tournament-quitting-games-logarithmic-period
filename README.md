@@ -1,0 +1,60 @@
+# Logarithmic-Period Approximation in Tournament Quitting Games
+
+Tohid Atashbar. Version v1.0, 10 December 2026. Not yet peer reviewed.
+
+
+## What this is
+
+A paper (`paper/tournament_log_period.pdf`, with its LaTeX source) and the programs that reproduce the exact
+arithmetic stated in it and evaluate its profiles on examples, with their saved outputs (`code/` and
+`code/outputs/`).
+
+## Summary
+
+In an undiscounted quitting game each player chooses at every date whether to continue or to quit, and the game
+ends as soon as somebody quits. Solan (2001) showed that such a game can have no exact Nash equilibrium although it has approximate equilibria of every precision (Solan 1999), and that in his three-player family, for small values of its parameter, the period of a periodic
+approximate equilibrium cannot stay bounded as the precision improves. This paper asks how long the period must
+be. The companion paper "A Finite Certificate for Exact-Equilibrium Nonexistence in Cyclic Quitting Games"
+(https://github.com/tatashbar/quitting-games-nonexistence-certificate) gives, for every number n >= 3 of
+players, a ball of games built on a tournament among the players, in all n 2^n payoff entries, without exact Nash
+equilibrium in independent strategies. For every game in a concentric ball of radius min{1/50, 5/(120n-236)},
+for tournaments in which three players beat one another cyclically and every other player is beaten by at least
+two of the three, the paper constructs a periodic profile with period at most 3(N+1) whose regret, against
+arbitrary unilateral deviations, is at most (3/10) 4^(-N) at every phase, for every integer N >= 0. So a period
+of order log(1/epsilon) is enough for regret epsilon. The three players take turns; a balance condition fixes
+the total probability with which each quits during its turn, and a geometric subdivision of the turn makes an
+immediate quit unprofitable at every date of the turn except its opening date. At the centre of each ball the regret is exactly 4^(-(N+1)) for N >= 1. For Solan's family with bonus epsilon in (0,1) the same construction gives regret
+at most epsilon^(N+1)/(1+epsilon)^N with period at most 3(N+1). Within the three-block profiles that have the
+balanced block totals, the number of dates must grow logarithmically.
+
+Limits. The nonexistence of exact equilibria is taken from the companion paper and is not proved again. The
+existence of approximate equilibria is not what is new: for three players it is a theorem of Solan (1999). What
+is proved is the explicit profile, its period and its regret. The lower bound holds only for three-block
+profiles with the balanced block totals and with the regret taken at every phase; it is not a lower bound over
+all strategies or over all periodic profiles, and an example in the paper (regret 10/91 against 21/124) shows
+that it fails for other block totals. The radii are not sharp and decrease like 1/(24n). Tournaments without
+such a triangle are not covered. The profiles are in independent strategies, without correlation and without
+public signals.
+
+## How to run
+
+Python 3.10 or newer; the standard library is enough (exact rational arithmetic with `fractions`). Each program
+is run from `code/`, for example `python3 paper_numbers.py`. `code/README.md` gives the command of each program
+and the statement of the paper that it supports. The saved outputs are in `code/outputs/`, one file
+`<program>.txt` for each of the four programs that print results. The programs for the nonexistence theorem are in the repository of the companion
+paper. To rebuild the paper: `pdflatex tournament_log_period.tex`, three times, in `paper/`; the reference list
+is written out in the source, so no bibliography program is needed.
+
+## How this work was carried out
+
+The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable 5.2
+(Anthropic) and Astra 6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio ("The Studio"),
+https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance;
+see the section of that name in the paper. The author is responsible for the content and for any errors.
+
+The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive
+Board, or IMF management.
+
+## Licence
+
+Paper, saved outputs and text: CC BY 4.0. Programs: MIT License. See `LICENSE`.

@@ -1,0 +1,621 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Logarithmic-Period Approximation in Tournament Quitting Games},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{corB}{Corollary B}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Prm}{\mathrm{Pr}}
+% Numbers of the statements of the companion paper that are used here (change them in this place only).
+\newcommand{\MThm}{Theorem~2}
+\newcommand{\MCor}{Corollary~5}
+\newcommand{\MCorSolan}{Corollary~4}
+\newcommand{\MProp}{Proposition~1}
+
+\title{Logarithmic-Period Approximation\\ in Tournament Quitting Games}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 10 December 2026}
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent
+In an undiscounted quitting game each player chooses at every date whether to continue or to quit, and the game ends as soon as somebody quits. For every number $n\ge3$ of players, a companion paper gives a ball of games, in the supremum norm on all $n2^n$ payoff entries, none of which has an exact Nash equilibrium in independent strategies; we cite that result and do not reprove it. These games are built on a tournament among the players. When the tournament contains three players who beat one another cyclically such that every other player is beaten by at least two of the three, we construct, for every game in the concentric ball of radius $r_n=\min\{1/50,\,5/(120n-236)\}$ and every integer $N\ge0$, a periodic profile with period at most $3(N+1)$ whose regret, against arbitrary unilateral deviations, is at most $(3/10)\,4^{-N}$ at every phase. So a period of order $\log(1/\varepsilon)$ is enough for regret $\varepsilon$, in games without an exact equilibrium. In the profile these three players take turns; a balance condition fixes the total probability with which each quits during its turn, and a geometric subdivision of the turn makes an immediate quit unprofitable at every date of the turn except its opening date. For Solan's three-player family the same construction gives regret at most $\varepsilon^{N+1}/(1+\varepsilon)^N$ with period at most $3(N+1)$. Within the three-block profiles that have the balanced block totals, the period must grow logarithmically; this is not a lower bound over all strategies or over all periodic profiles, and an example shows that the restriction matters. The existence of approximate equilibria is not the contribution: for three players it is a theorem of Solan, and for more players it is known for a class of games of Simon. The contribution is the explicit profile, its period and the bound on its regret; at the centre of each ball the regret is exactly $4^{-(N+1)}$ when $N\ge1$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} quitting games; stochastic games; absorbing games; approximate equilibrium; periodic strategies; exact rational arithmetic.
+
+\noindent\textbf{JEL codes:} C73, C72, C62, C63.
+
+\section{Introduction}\label{sec:intro}
+
+In a quitting game each of finitely many players chooses at every date to continue or to quit. The game ends as soon as somebody quits, with rewards that depend on the set of players who quit at that date; if nobody ever quits, the players receive a fixed vector. There is no discounting. \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}) showed that such a game with three players can have no exact Nash equilibrium, although it has $\varepsilon$-equilibria for every $\varepsilon>0$ by \hyperlink{cite.solan1999}{Solan} (\hyperlink{cite.solan1999}{1999}), and that in his family of examples, when the parameter of the family is sufficiently small, the period of a periodic $\delta$-equilibrium cannot stay bounded as $\delta\to0$. This raises a quantitative question: how long must the period be for a given regret? We answer it from above for a class of games with any number $n\ge3$ of players, and from below within one family of profiles.
+
+\paragraph{The games.} The companion paper \hyperlink{cite.atashbar2026}{Atashbar} (\hyperlink{cite.atashbar2026}{2026}) studies quitting games built on a tournament, that is, on an orientation of every pair of players. Its \MThm{} gives inequalities under which a game of the class has no exact Nash equilibrium in independent strategies as soon as some player prefers quitting alone to perpetual continuation, and its \MCor{} gives, for every $n\ge3$, a ball of radius $1/50$ in all $n2^n$ payoff entries that consists of such games. We restate both in Section~\ref{sec:model} and use them as given. We work in the concentric ball of radius $r_n=\min\{1/50,\ 1/(8\ell_n)\}$ with $\ell_n=3(n-2)+\frac1{10}$, for tournaments that contain three players $0\to1\to2\to0$ such that every other player is beaten by at least two of the three. The radius equals $1/50$ for $n=3,4$ and decreases like $1/(24n)$ for large $n$.
+
+\paragraph{The results.} In every game of this ball we build a periodic profile in which the three players of the triangle take turns and nobody else ever quits (Sections~\ref{sec:balance} and~\ref{sec:upper}). Proposition~\ref{prop:upper} bounds its regret, for general constants, at every phase and against arbitrary plans of a deviating player, not only against a single quit. Theorem~\ref{thm:overlap} applies it in the ball: every game there has no exact equilibrium, and has, for every $N\ge0$, a periodic profile with period at most $3(N+1)$ and regret at most $\frac3{10}4^{-N}$ at every phase. Corollary~\ref{cor:solan} applies the proposition to the family $G_\varepsilon$ of \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}): the profile has period at most $3(N+1)$ and regret at most $\varepsilon^{N+1}/(1+\varepsilon)^N$, so in that family the smallest period of a periodic $\delta$-equilibrium is at most of order $\log(1/\delta)$. Proposition~\ref{prop:midpoint} gives the exact regret $4^{-(N+1)}$, for $N\ge1$, at the centre of each ball.
+
+\paragraph{The lower bound and its restriction.} In the profile each of the three players has a block of dates, and the total probability $q_j$ with which player $j$ quits during its block is fixed by a balance condition. If a profile of this form with the totals $q_j$ has regret at most $\varepsilon$ at every phase, then block $j$ has at least $\log_{\rho_j}(1+m_jq_j/\varepsilon)$ dates, where $\rho_j$ and $m_j$ are constants of the game (Proposition~\ref{prop:lower}). So within the three-block profiles with the balanced block totals, the period must grow logarithmically in $1/\varepsilon$. This is not a lower bound over all strategies or over all periodic profiles. Remark~\ref{rem:free} gives a three-block profile with other block totals that has a smaller regret than the proposition would allow.
+
+\paragraph{What is not claimed.} We do not prove the nonexistence of exact equilibria here; it is taken from \hyperlink{cite.atashbar2026}{Atashbar} (\hyperlink{cite.atashbar2026}{2026}). The existence of approximate equilibria is known for three players (\hyperlink{cite.solan1999}{Solan}, \hyperlink{cite.solan1999}{1999}), and for more players in a class of games of \hyperlink{cite.simon2007}{Simon} (\hyperlink{cite.simon2007}{2007}). The radii are not sharp, and we do not determine the smallest period over all periodic profiles. Section~\ref{sec:limits} collects the limits.
+
+\section{Related literature}\label{sec:lit}
+
+\hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}) gave a three-player game in which the players take turns and each quits with probability $1/2$ at its turn, and showed that this is an equilibrium while no stationary $\varepsilon$-equilibrium exists for small $\varepsilon$. Their rotation is the simplest case of our construction: for their rewards the balanced block totals are $1/2$ (Corollary~\ref{cor:solan}). \hyperlink{cite.solan1999}{Solan} (\hyperlink{cite.solan1999}{1999}) proved that every three-player absorbing game has an undiscounted equilibrium payoff, so that three-player quitting games have $\varepsilon$-equilibria for every $\varepsilon>0$. \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}) added a bonus $\varepsilon$ for the member of a quitting pair who beats the other to the game of \hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}). His Theorem~2.1 implies that the resulting game $G_\varepsilon$ has no exact equilibrium for $\varepsilon>0$ sufficiently small, and his Theorem~2.2 states that, for $\varepsilon>0$ sufficiently small, the minimal period of a periodic $\delta$-equilibrium of $G_\varepsilon$ tends to infinity as $\delta\to0$; the proof is given there as a sketch, and no rate is given. Corollary~\ref{cor:solan} below places an upper bound of order $\log(1/\delta)$ beside it. We are not aware of an earlier bound on the period that is logarithmic in the reciprocal of the regret.
+
+Subdivisions of a turn into several dates are not new. \hyperlink{cite.sv2003}{Solan and Vieille} (\hyperlink{cite.sv2003}{2003}), in their Section~2.2, and \hyperlink{cite.akrs2024}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs2024}{2024}), in their Section~4.1 on Solan's family, build periodic approximate equilibria by dividing each turn into $M$ equal steps, and \hyperlink{cite.cowgill2026}{Cowgill} (\hyperlink{cite.cowgill2026}{2026}), for games whose singleton reward vectors span at most a plane, gives in one case of his analysis a periodic construction with $M$ equal substeps and a regret bound of order $1/M$. With equal steps the regret of a balanced three-block profile is at least of order $1/M$ (Remark~\ref{rem:uniform}). With the geometric subdivision the regret decreases exponentially.
+
+For general quitting games, \hyperlink{cite.sv2001}{Solan and Vieille} (\hyperlink{cite.sv2001}{2001}) proved the existence of approximate equilibria under conditions on the payoffs: after normalization, each player weakly prefers quitting alone to quitting with others. The games studied here do not satisfy this condition as just stated, because the winner of a pair receives a positive reward. For games that satisfy the conditions of that paper, \hyperlink{cite.bit2024}{Bose et~al.} (\hyperlink{cite.bit2024}{2024}) derive from the proof of its Proposition~2.3, in their Section~8.2.3, that the cyclic $\varepsilon$-equilibrium obtained there has a cycle of length at most of order $R^k/\varepsilon^{2k}$, for a fixed number $k$ of players and rewards bounded by $R$; this bound is polynomial in $1/\varepsilon$. The paper of \hyperlink{cite.sv2001}{Solan and Vieille} (\hyperlink{cite.sv2001}{2001}) also contains, in its Section~3, a four-player example with an equilibrium of period two; \hyperlink{cite.sv2003}{Solan and Vieille} (\hyperlink{cite.sv2003}{2003}) show that this example has no stationary equilibrium. \hyperlink{cite.simon2007}{Simon} (\hyperlink{cite.simon2007}{2007}) proved that the quitting games that he calls escape games have approximate equilibria (his Theorem~4). We have not determined which games of our balls are escape games. Where they are, the existence of approximate equilibria follows from his theorem, and we do not claim existence as new for any number of players. \hyperlink{cite.akrs2024}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs2024}{2024}) relate $\varepsilon$-equilibria for small $\varepsilon$ to absorption paths, and \hyperlink{cite.akrs2026}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs2026}{2026}) characterize a set of subgame-perfect payoffs on paths along which one player at a time quits at a positive rate, and describe the existence of approximate equilibria with four or more players as open.
+
+For four players, a cycle of three phases in which three players who beat one another cyclically take turns to quit, and the fourth has no turn, appears in a note in the repository of \hyperlink{cite.gershuni2026}{Gershuni} (\hyperlink{cite.gershuni2026}{2026}). The note considers four-player games in which, after normalization, the lone quit of a player pays $t>1$ to the players on one side of it in a tournament and $-1$ to those on the other side, with all other rewards arbitrary. When every player gains from the lone quit of some other player, it selects a directed cycle of three players such that the fourth gains from the lone quit of at least two of them, lets each of the three quit in its turn with probability $1-1/t$, and concludes that the resulting payoff vector is a uniform equilibrium payoff; it states that the complete result is not yet a checked Lean declaration. The selected cycle is a qualifying triangle in the sense of Section~\ref{sec:model}, and the case analysis of the note shows directly what Remark~\ref{rem:count} obtains for $n=4$ from the two counts: every four-player tournament in which every player has an attacker has a qualifying triangle. The centre $\Gamma_4$ is, up to a constant added to the payoffs of each player, a game of that class with $t=\ell_4$, and $1-1/t$ is then its balanced total (Proposition~\ref{prop:midpoint}). The note calls its certificate period-three, after its three phases; it gives no period of a profile that reaches a given regret and no bound on the regret, and it concerns four players and games with these exact rewards for a lone quit. Here the construction is carried out for every $n\ge3$ and on a ball of games around each centre, with the period and the regret.
+
+What this paper adds to these works is not existence. It is an explicit periodic profile for an explicit set of games with any number of players, with a period of order $\log(1/\varepsilon)$ and with a bound on the regret at every phase, together with the exact regret at the centres of the balls.
+
+\section{Model and notation}\label{sec:model}
+
+The notation follows \hyperlink{cite.atashbar2026}{Atashbar} (\hyperlink{cite.atashbar2026}{2026}); dates are numbered from $0$.
+
+\subsection{Quitting games}
+
+Let $J$ be a set of $n\ge3$ players. At each date $k=0,1,2,\dots$ every player chooses Continue or Quit. If the set $S$ of players who quit at date $k$ is nonempty, the game ends and player $i$ receives $r_i(S)$. If nobody ever quits, player $i$ receives $d_i$. The $n(2^n-1)$ rewards and the $n$ numbers $d_i$ are the \emph{raw payoff entries}; there are $n2^n$ of them. The distance between two games with the same players is the largest absolute difference of raw entries.
+
+\paragraph{Strategies.} A strategy of player $i$ is a probability law of the date at which it intends to quit, with the value $\infty$ for never quitting. The players randomize independently: a profile is a product of such laws. A profile is an (exact Nash) \emph{equilibrium} if no player can raise its expected payoff by changing its own law. There is no correlation device and no public signal. A \emph{plan from date $k$} is a law on $\{k,k+1,\dots\}\cup\{\infty\}$.
+
+\paragraph{Normalization.} Subtracting $r_i(\{i\})$ from all entries of player $i$, including $d_i$, changes no incentive. In the \emph{normalized} game $r_i(\{i\})=0$: quitting alone pays zero. A normalized entry is the difference of two raw entries of the same player, so if two games are at distance at most $\rho$, their normalized entries differ by at most $2\rho$. From here on rewards are normalized unless we say ``raw''.
+
+\subsection{Periodic profiles and regret}
+
+A profile is \emph{periodic with period $T\ge1$} if it is given by quit probabilities $p_i^k\in[0,1]$ with $p_i^{k+T}=p_i^k$: player $i$ quits at date $k$ with probability $p_i^k$ if the game has not ended before. Date $k$ has \emph{phase} $k\bmod T$. A player with $p_i^k>0$ is \emph{active} at date $k$. For a periodic profile, a player $i$ and a date $k$ we write
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+\item $Y_i^k$ for the \emph{value}: the expected payoff of $i$ in the game that starts at date $k$ when all players follow the profile;
+\item $Q_i^k$ for the expected payoff of $i$ if it quits at date $k$;
+\item $N_i^k=\mu_i^k+\lambda_i^kY_i^{k+1}$ for its expected payoff if it continues at date $k$ and follows the profile afterwards, where $\mu_i^k$ is the expected reward that $i$ collects at date $k$ from the quitting of its opponents and $\lambda_i^k$ is the probability that all its opponents continue at date $k$.
+\end{itemize}
+By definition $Y_i^k=p_i^kQ_i^k+(1-p_i^k)N_i^k$. These numbers depend on $k$ only through its phase.
+
+The \emph{regret} of player $i$ at date $k$ is the supremum, over all plans of $i$ from date $k$, of the payoff of the plan in the game that starts at date $k$ against the profile of the others, minus $Y_i^k$. A plan is arbitrary: it need not be periodic, and it may never quit. The regret of the profile \emph{at every phase} is the largest regret over all players and all dates; by periodicity it is a maximum over $nT$ numbers. If it is at most $\varepsilon$, the profile is an $\varepsilon$-equilibrium of the game that starts at date $0$, and also of the game that starts at any later date. An equilibrium of the game is a profile with regret zero at date $0$.
+
+\subsection{The tournament class and the theorem that is used}
+
+A \emph{tournament} on $J$ assigns to every pair of players one direction. We write $i\to j$ and say that $i$ \emph{beats} $j$; then $j$ is a \emph{victim} of $i$ and $i$ is an \emph{attacker} of $j$. When a player quits alone its victims gain and its attackers lose, and when two players quit together the one who beats the other gains.
+
+Fix a tournament in which every player has at least one attacker, and intervals with finite ends. The \emph{tournament class} consists of the normalized tables that satisfy the conditions of Table~\ref{tab:tour}, each reward separately. It is assumed that $m_-,u_-,v_-,t_->0$ and $w_-\ge0$, and the following constants are defined:
+\[
+C=\max(v_+,t_+),\qquad\chi=\frac{u_-+m_-}{u_-+m_-+t_++w_+},\qquad\kappa=L_-+v_--(n-2)(u_++m_+).
+\]
+
+\begin{table}[ht]
+\centering
+\caption{The tournament class: normalized rewards and their intervals.}\label{tab:tour}
+\begin{tabular}{ll}
+\toprule
+Reward & Interval\\
+\midrule
+only $i$ quits: a victim of $i$ & $[L_-,L_+]$\\
+only $i$ quits: an attacker of $i$ & $[-m_+,-m_-]$\\
+exactly $i$ and $j$ quit, $i\to j$: player $i$; player $j$ & $[u_-,u_+]$; $[-v_+,-v_-]$\\
+two or more players quit: a player who does not quit & $[w_-,w_+]$\\
+three or more players quit: a player who quits & $[-t_+,-t_-]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thmA}[\MThm{} of \hyperlink{cite.atashbar2026}{Atashbar} (\hyperlink{cite.atashbar2026}{2026})]
+Let $n\ge3$, and let a tournament in which every player has at least one attacker and intervals as above be given. Suppose
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=3.2em,itemsep=1pt,topsep=3pt]
+\item $L_-\,\chi/(n-2)>C$,
+\item $\kappa>(n-1)\,C$,
+\item $L_->(n-2)\,m_+$.
+\end{enumerate}
+Then every game whose normalized table is in the class has an exact Nash equilibrium in independent strategies if and only if $d_i\ge0$ for all $i$. In that case never quitting is an equilibrium.
+\end{thmA}
+
+\begin{corB}[\MCor{} of \hyperlink{cite.atashbar2026}{Atashbar} (\hyperlink{cite.atashbar2026}{2026})]
+Let $n\ge3$ and fix a tournament in which every player has an attacker. The intervals
+\[
+L\in\bigl[3(n-2),\,3(n-2)+\tfrac15\bigr],\qquad m,v,t\in\bigl[\tfrac9{10},\tfrac{11}{10}\bigr],\qquad u\in\bigl[\tfrac15,\tfrac3{10}\bigr],\qquad w\in\bigl[\tfrac1{50},\tfrac1{10}\bigr]
+\]
+satisfy \textup{(T1)--(T3)}, with the margins $\frac{77}{230}$, $\frac{5n-12}{10}$ and $\frac{19}{10}(n-2)$. Let $\Gamma_n$ be a game whose normalized table has the midpoint of each interval in every entry and $d_i=-1$ for all $i$. Then no game within distance $1/50$ of $\Gamma_n$, in the supremum norm on all $n2^n$ raw entries, has an exact Nash equilibrium in independent strategies.
+\end{corB}
+
+We do not reprove these two statements. Throughout, $\Gamma_n$ is the game of Corollary~B with raw rewards equal to normalized rewards, so that quitting alone pays zero. Explicitly, with
+\[
+\ell_n=3(n-2)+\tfrac1{10},
+\]
+the entries of $\Gamma_n$ are as follows. If only $j$ quits, a victim of $j$ receives $\ell_n$ and an attacker of $j$ receives $-1$. If exactly $i$ and $j$ quit and $i\to j$, then $i$ receives $\frac14$ and $j$ receives $-1$. A player who does not quit when two or more others do receives $\frac3{50}$; a player who quits with two or more others receives $-1$; and $d_i=-1$.
+
+\paragraph{Triangles.} A \emph{directed triangle} in a tournament is a set of three players who beat one another cyclically. We label them $0,1,2$ so that $0\to1\to2\to0$, and take indices modulo three: $j$ beats $j+1$ and is beaten by $j-1$. A player outside the triangle is an \emph{outsider}. The triangle is \emph{qualifying} if every outsider is beaten by at least two of its three players. In a tournament with a qualifying triangle every player has an attacker: a player $j$ of the triangle is beaten by $j-1$, and an outsider is beaten by at least two players. For every $n\ge3$ such tournaments exist; Remark~\ref{rem:count} counts them.
+
+\section{Balance on a directed triangle}\label{sec:balance}
+
+In this section and the next two, a normalized game with $n\ge3$ players is given, and three of its players are labelled $0,1,2$. No tournament is assumed; only the following rewards matter. For $j\in\{0,1,2\}$ let
+\[
+L_j=r_{j+1}(\{j\}),\qquad m_j=-r_{j-1}(\{j\}),\qquad u_j=r_j(\{j,j+1\}),
+\]
+and suppose $L_j>0$ and $m_j>0$: when $j$ quits alone, the next player gains $L_j$ and the previous player loses $m_j$. Let
+\[
+a_j=\frac{L_{j+1}}{m_j},\qquad A=a_0a_1a_2 .
+\]
+\paragraph{Three-block profiles.} Let $M_0,M_1,M_2\ge1$ be integers and $T=M_0+M_1+M_2$. In each period of $T$ dates the initial $M_0$ dates form \emph{block $0$}, the next $M_1$ dates block $1$ and the last $M_2$ dates block $2$. A \emph{three-block profile} is a periodic profile with period $T$ in which, at a date of block $j$, no player other than $j$ is active. So the blocks follow one another in the order in which the players beat one another, and outsiders never quit. Block $j$ is described by numbers
+\[
+0=c_{j,0}\le c_{j,1}\le\dots\le c_{j,M_j}=p_j<1,
+\]
+where $c_{j,k}$ is the probability that player $j$ quits at one of the dates $1,\dots,k$ of the block, given that the block is reached. At the $k$th date of the block player $j$ quits with probability $(c_{j,k}-c_{j,k-1})/(1-c_{j,k-1})$. We call $c_{j,k-1}$ the \emph{mass before} that date, the earliest date of a block its \emph{opening}, and $p_j$ the \emph{block total}. We assume $p_j>0$ for all $j$.
+
+For a player $i$ let $V_i(j)$ be its value at the opening of block $j$. During block $j$ player $j$ quits alone with probability $p_j$, and otherwise block $j+1$ opens. Hence $V_i(j)=p_j\,r_i(\{j\})+(1-p_j)V_i(j+1)$ for all $j$, with $r_j(\{j\})=0$, and since $(1-p_0)(1-p_1)(1-p_2)<1$,
+\begin{equation}\label{eq:V}
+V_i(j)=\frac{p_j\,r_i(\{j\})+(1-p_j)\,p_{j+1}\,r_i(\{j+1\})+(1-p_j)(1-p_{j+1})\,p_{j+2}\,r_i(\{j+2\})}{1-(1-p_0)(1-p_1)(1-p_2)} .
+\end{equation}
+The values at the block openings depend on the block totals only, and the payoffs $d_i$ do not enter, because somebody quits with probability one.
+
+\begin{lemma}[Balanced totals]\label{lem:balance}
+There are block totals $(p_0,p_1,p_2)\in(0,1)^3$ with $V_i(i)=0$ for $i=0,1,2$ if and only if $A>1$. They are then unique and equal to
+\begin{equation}\label{eq:q}
+q_j=\frac{1-1/A}{1+1/a_j+1/(a_ja_{j+1})}\qquad(j=0,1,2).
+\end{equation}
+With $s_j=1-q_j$ they satisfy, for every $j$,
+\begin{equation}\label{eq:bal}
+m_j\,q_j=L_{j+1}\,s_j\,q_{j+1},\qquad s_j\,q_{j+1}=\frac{q_j}{a_j},\qquad s_j\,s_{j+1}\,q_{j+2}=\frac{q_j}{a_ja_{j+1}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:V}, $V_i(i)=0$ says $-m_{i+1}\,p_{i+1}+L_{i-1}(1-p_{i+1})\,p_{i-1}=0$. With $j=i+1$, so that $i-1=j+1$ modulo three, this is $m_jp_j=L_{j+1}(1-p_j)p_{j+1}$, that is, $p_j/(1-p_j)=a_jp_{j+1}$. For $x_j=1/p_j$ the three equations read $x_j=1+x_{j+1}/a_j$. Substituting twice,
+\[
+x_j=1+\frac1{a_j}+\frac1{a_ja_{j+1}}+\frac{x_j}{A},\qquad\text{so}\qquad x_j\Bigl(1-\frac1A\Bigr)=1+\frac1{a_j}+\frac1{a_ja_{j+1}} .
+\]
+The right-hand side is positive. The three linear equations $x_j-x_{j+1}/a_j=1$ have determinant $1-1/A$, so for $A\ne1$ they have exactly one solution, and it is the one displayed. If $A=1$ there is no solution, and if $A<1$ the solution has $x_j<0$. If $A>1$ the solution is unique, and $x_j>1$ because the right-hand side exceeds $1>1-1/A$; so $p_j=1/x_j\in(0,1)$ is given by \eqref{eq:q}. The first identity of \eqref{eq:bal} is the equation itself, the second is the same identity divided by $L_{j+1}$, and the third follows by applying the second twice.
+\end{proof}
+
+When $A>1$ we call $q_0,q_1,q_2$ the \emph{balanced totals} and a three-block profile with $p_j=q_j$ for all $j$ \emph{balanced}; we write $S=s_0s_1s_2$. In the reverse order of the blocks the corresponding equations have a solution in $(0,1)^3$ only if $A<1$. The assumption $A>1$ is a hypothesis on the game.
+
+\begin{lemma}[Values of a balanced profile]\label{lem:values}
+Let $A>1$ and consider a balanced three-block profile.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=2pt]
+\item For $i\in\{0,1,2\}$: $V_i(i)=V_i(i+1)=0$ and $V_i(i-1)=L_{i-1}\,q_{i-1}>0$.
+\item Let $k$ be a date of block $j$ with mass $c$ before it, and let $i\ne j$ be any player. Then
+\[
+Y_i^k=\frac{V_i(j)-c\,r_i(\{j\})}{1-c}=\lambda\,V_i(j)+(1-\lambda)\,V_i(j+1),\qquad\lambda=\frac{q_j-c}{q_j(1-c)}\in[0,1].
+\]
+\item $Y_j^k=0$ at every date $k$ of block $j$, and $N_i^k=Y_i^k$ for every player $i$ and every date $k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $V_i(i)=0$ by the choice of the totals. Then $V_i(i-1)=q_{i-1}L_{i-1}+s_{i-1}V_i(i)=L_{i-1}q_{i-1}$, and $V_i(i+1)=-q_{i+1}m_{i+1}+s_{i+1}V_i(i-1)=-m_{i+1}q_{i+1}+L_{i-1}s_{i+1}q_{i-1}=0$ by the first identity of \eqref{eq:bal} with $j=i+1$.
+
+(b) From the opening of block $j$, player $j$ quits before date $k$ with probability $c$, and otherwise date $k$ is reached. So $V_i(j)=c\,r_i(\{j\})+(1-c)Y_i^k$, which is the first expression. Replacing $r_i(\{j\})$ by $[V_i(j)-s_jV_i(j+1)]/q_j$ gives
+\[
+Y_i^k=\frac{q_j-c}{q_j(1-c)}\,V_i(j)+\frac{c\,s_j}{q_j(1-c)}\,V_i(j+1),
+\]
+and the two weights are nonnegative and add up to one.
+
+(c) The same computation for $i=j$, with $r_j(\{j\})=0$ and $V_j(j)=0$, gives $Y_j^k=0$. If $i$ is not active at date $k$, then $Y_i^k=N_i^k$ by definition. If $i=j$ is the player of the block, nobody else quits at date $k$, so $N_j^k=Y_j^{k+1}$, and $Y_j^{k+1}=0$: date $k+1$ is in block $j$, or it is the opening of block $j+1$, where $V_j(j+1)=0$ by (a).
+\end{proof}
+
+By part (c), along a balanced profile every player is indifferent at every date between following the profile and continuing once, and the only deviation that can pay is a quit by a player who is not active.
+
+\begin{lemma}[One quit decides]\label{lem:oneshot}
+Let a periodic profile and a player $i$ be given such that $N_i^k=Y_i^k$ at every date $k$, and such that the probability that no opponent of $i$ quits during one period is less than one. Let $\delta\ge0$.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=2pt]
+\item If $Q_i^k\le Y_i^k+\delta$ at every date $k$, then the regret of player $i$ is at most $\delta$ at every date.
+\item The regret of player $i$ at date $k$ is at least $Q_i^k-Y_i^k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) holds because quitting at date $k$ is a plan from date $k$. For (a), fix a date $\kappa$. For $k\ge\kappa$ let $U_\kappa^k$ be the payoff, in the game that starts at date $\kappa$, of the plan that continues at the dates $\kappa,\dots,k-1$ and quits at date $k$. Then $U_k^k=Q_i^k$ and $U_\kappa^k=\mu_i^\kappa+\lambda_i^\kappa U_{\kappa+1}^k$ for $\kappa<k$. By assumption $Y_i^\kappa=N_i^\kappa=\mu_i^\kappa+\lambda_i^\kappa Y_i^{\kappa+1}$. Subtracting and iterating,
+\begin{equation}\label{eq:oneshot}
+U_\kappa^k-Y_i^\kappa=\lambda_i^\kappa\bigl(U_{\kappa+1}^k-Y_i^{\kappa+1}\bigr)=\dots=\Bigl(\prod_{s=\kappa}^{k-1}\lambda_i^s\Bigr)\bigl(Q_i^k-Y_i^k\bigr)\le\delta .
+\end{equation}
+Next consider the plan that never quits. Its payoff from date $\kappa$ is $\sum_{s\ge\kappa}\bigl(\prod_{\kappa\le s'<s}\lambda_i^{s'}\bigr)\mu_i^s$ plus $d_i$ times the limit of the products $\prod_{\kappa\le s<K}\lambda_i^s$ as $K\to\infty$. Iterating $Y_i^s=\mu_i^s+\lambda_i^sY_i^{s+1}$ gives, for every $K>\kappa$,
+\[
+Y_i^\kappa=\sum_{s=\kappa}^{K-1}\Bigl(\prod_{\kappa\le s'<s}\lambda_i^{s'}\Bigr)\mu_i^s+\Bigl(\prod_{s=\kappa}^{K-1}\lambda_i^s\Bigr)Y_i^K .
+\]
+The product over one period of the numbers $\lambda_i^s$ is less than one, so the products tend to zero, and the values $Y_i^K$ take finitely many values. Hence never quitting pays exactly $Y_i^\kappa$. Finally, the payoff of an arbitrary plan from date $\kappa$ is the average of the payoffs $U_\kappa^k$, $\kappa\le k\le\infty$, with the weights that the plan gives to the dates, because the opponents' laws are fixed and payoffs are bounded. So no plan pays more than $Y_i^\kappa+\delta$.
+\end{proof}
+
+By \eqref{eq:oneshot} the regret of player $i$ at date $\kappa$ equals the largest of zero and the numbers $\bigl(\prod_{\kappa\le s<k}\lambda_i^s\bigr)(Q_i^k-Y_i^k)$, $k\ge\kappa$. The reduction of arbitrary plans to quit dates is also part of \MProp{} of \hyperlink{cite.atashbar2026}{Atashbar} (\hyperlink{cite.atashbar2026}{2026}).
+
+\section{A logarithmic period}\label{sec:upper}
+
+We keep the setting of Section~\ref{sec:balance}. The \emph{outsider condition} is
+\begin{equation}\label{eq:outsider}
+V_o(0)\ge0,\qquad V_o(1)\ge0,\qquad V_o(2)\ge0\qquad\text{for every outsider }o,
+\end{equation}
+where the values are those of \eqref{eq:V} with the balanced totals. For three players there is no outsider and the condition is empty.
+
+\begin{proposition}[Regret of the geometric subdivision]\label{prop:upper}
+Let a normalized game with $n\ge3$ players be given, three of them labelled $0,1,2$, and suppose:
+\begin{enumerate}[label=\textup{(B\arabic*)},leftmargin=3.2em,itemsep=1pt,topsep=3pt]
+\item $L_j>0$ and $m_j>0$ for $j=0,1,2$, and $A>1$;
+\item the outsider condition \eqref{eq:outsider} holds;
+\item there are numbers $u^*>0$ and $m_*>0$ such that for every $j\in\{0,1,2\}$ and every player $i\ne j$, either $r_i(\{i,j\})\le0$, or both $r_i(\{j\})\le-m_*$ and $r_i(\{i,j\})\le u^*$.
+\end{enumerate}
+Let $1<\varphi\le1+m_*/u^*$ and let $N\ge0$ be an integer. Let block $j$ have the masses
+\[
+c_{j,k}=\min\bigl\{q_j,\ \varphi^{\,k-1-N}\bigr\},\qquad k=1,\dots,M_j,
+\]
+where $M_j$ is the smallest integer $k\ge1$ with $\varphi^{\,k-1-N}\ge q_j$. This balanced three-block profile has $M_j\le N+1$ dates in every block, hence period at most $3(N+1)$, and its regret at every phase is at most
+\[
+u^*\min\bigl\{\max_jq_j,\ \varphi^{-N}\bigr\}\ \le\ u^*\varphi^{-N}.
+\]
+In particular, if \textup{(B3)} holds with $u^*=\frac3{10}$ and $m_*=\frac9{10}$, the factor $\varphi=4$ gives regret at most $\frac3{10}\,4^{-N}$ at every phase with period at most $3(N+1)$.
+\end{proposition}
+
+The proposition uses only the rewards $r_i(\{j\})$ and $r_i(\{i,j\})$ with $j$ in the triangle. Rewards of sets of three or more players, pair rewards of third players, the reward of a player of the triangle who quits together with an outsider, rewards of sets without a player of the triangle and the payoffs $d_i$ do not enter: along the profile one player is active at a time, and one deviating player can create only a pair that consists of itself and the active player. The reward $r_o(\{o,j\})$ of an outsider $o$ who joins the active player $j$ does enter, through (B3).
+
+\begin{proof}
+Since $\varphi^{0}=1>q_j$, we have $M_j\le N+1$, and $c_{j,M_j}=q_j$. The masses increase, so the profile is a balanced three-block profile.
+
+\emph{All values are nonnegative.} By Lemma~\ref{lem:values}(a) the values of the players $0,1,2$ at the block openings are $0$, $0$ and $L_{i-1}q_{i-1}>0$, and by (B2) those of the outsiders are nonnegative. By Lemma~\ref{lem:values}(b) and (c) every value $Y_i^k$ is zero or a convex combination of two values at block openings. Hence $Y_i^k\ge0$ for all $i$ and $k$.
+
+\emph{One quit.} Let $k$ be a date of block $j$, let $c$ be the mass before it and $c'$ the mass after it, so that player $j$ quits at date $k$ with probability $h=(c'-c)/(1-c)$. For $i=j$, $Q_j^k=0=Y_j^k$. Let $i\ne j$. If $i$ quits at date $k$, it receives $r_i(\{i,j\})$ if $j$ quits as well and $0$ otherwise, so $Q_i^k=h\,r_i(\{i,j\})$. If $r_i(\{i,j\})\le0$, then $Q_i^k\le0\le Y_i^k$. Otherwise, by (B3) and Lemma~\ref{lem:values}(b),
+\[
+Q_i^k\le\frac{u^*(c'-c)}{1-c},\qquad Y_i^k=\frac{V_i(j)-c\,r_i(\{j\})}{1-c}\ge\frac{m_*\,c}{1-c},
+\]
+because $V_i(j)\ge0$. Therefore
+\begin{equation}\label{eq:gain}
+Q_i^k-Y_i^k\le\frac{u^*(c'-c)-m_*\,c}{1-c} .
+\end{equation}
+At a date that is not the opening of its block, $c'\le\varphi c\le(1+m_*/u^*)c$, so the right-hand side of \eqref{eq:gain} is at most zero. At the opening, $c=0$ and $c'=c_{j,1}=\min\{q_j,\varphi^{-N}\}$, so the right-hand side is at most $\delta=u^*\min\{\max_jq_j,\varphi^{-N}\}$. So $Q_i^k\le Y_i^k+\delta$ for all players and dates.
+
+\emph{Arbitrary plans.} By Lemma~\ref{lem:values}(c), $N_i^k=Y_i^k$ for all $i$ and $k$. Every player has at least two of the players $0,1,2$ among its opponents, and each of them quits during its block with positive probability, so the probability that no opponent quits during a period is less than one. Lemma~\ref{lem:oneshot}(a) gives regret at most $\delta$ for every player at every date.
+\end{proof}
+
+\begin{remark}[No positive pair reward]\label{rem:zero}
+If the first alternative of (B3) holds for all $i$ and $j$, that is, if no player gains by quitting together with a player of the triangle, the proof gives $Q_i^k\le Y_i^k$ everywhere. Then the balanced profile with one date per block has regret zero at every phase: it is an equilibrium of period three.
+\end{remark}
+
+\begin{remark}[Where the regret is positive]\label{rem:where}
+The geometric subdivision makes an immediate quit unprofitable at every date that is not the opening of a block. The regret itself can be positive at other dates, because a player can continue until the next opening and quit there; by \eqref{eq:oneshot} such a plan gains the gain at the opening times the probability that the opening is reached.
+\end{remark}
+
+\begin{corollary}[Solan's family]\label{cor:solan}
+Let $0<\varepsilon<1$ and let $G_\varepsilon$ be the three-player game with normalized rewards $L_j=2$, $m_j=1$, $u_j=\varepsilon$, reward $-1$ for a player who quits together with the player who beats it or together with both other players, reward $0$ for the player who continues when the two others quit, and $d_i=-1$. For every integer $N\ge0$ the profile of Proposition~\ref{prop:upper} with $\varphi=1+1/\varepsilon$ has period at most $3(N+1)$, block totals $q_j=\frac12$, and regret at every phase at most
+\[
+\varepsilon\,\min\Bigl\{\frac12,\ \Bigl(\frac{\varepsilon}{1+\varepsilon}\Bigr)^{N}\Bigr\} .
+\]
+Consequently, for $0<\delta\le\varepsilon$ the game $G_\varepsilon$ has a periodic $\delta$-equilibrium with period at most $3\lceil\log_{1+1/\varepsilon}(\varepsilon/\delta)\rceil+3$.
+\end{corollary}
+
+\begin{proof}
+Here $a_j=2$, $A=8$ and $q_j=(1-\frac18)/(1+\frac12+\frac14)=\frac12$. (B1) holds, (B2) is empty, and (B3) holds with $u^*=\varepsilon$ and $m_*=1$: the player $j-1$ has $r_{j-1}(\{j\})=-1$ and $r_{j-1}(\{j-1,j\})=\varepsilon$, and the player $j+1$ has $r_{j+1}(\{j,j+1\})=-1\le0$. The remaining rewards of the game do not enter. With $N=\lceil\log_{1+1/\varepsilon}(\varepsilon/\delta)\rceil$ the regret is at most $\varepsilon(1+1/\varepsilon)^{-N}\le\delta$.
+\end{proof}
+
+The game $G_\varepsilon$ is the one of \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}), in the normalized form of \MCorSolan{} of \hyperlink{cite.atashbar2026}{Atashbar} (\hyperlink{cite.atashbar2026}{2026}), which shows that it has no exact Nash equilibrium in independent strategies for every $\varepsilon\in(0,1)$. For $\varepsilon=0$ it is the game of \hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}), and the profile with one date per block is their rotation with probability $\frac12$, with regret zero (Remark~\ref{rem:zero}). By Theorem~2.2 of \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}), for $\varepsilon>0$ sufficiently small the minimal period of a periodic $\delta$-equilibrium of $G_\varepsilon$ tends to infinity as $\delta\to0$; Corollary~\ref{cor:solan} shows that, for every $\varepsilon\in(0,1)$, it is at most of order $\log(1/\delta)$.
+
+\begin{remark}[Equal steps]\label{rem:uniform}
+Consider a balanced three-block profile in a game with $u_{j-1}>0$ for some $j$. At the opening of block $j$ player $j-1$ has value $V_{j-1}(j)=0$, and by quitting there it receives $u_{j-1}c_{j,1}$. By Lemma~\ref{lem:oneshot}(b) the regret at every phase is at least $u_{j-1}c_{j,1}$. If the block is divided into $M_j$ dates with equal increments of the mass, then $c_{j,1}=q_j/M_j$; if it is divided into $M_j$ dates with equal quit probabilities $h$, then $1-q_j=(1-h)^{M_j}\ge1-M_jh$ and $c_{j,1}=h\ge q_j/M_j$. In both cases the regret is at least $u_{j-1}q_j/M_j$, so regret $\varepsilon$ needs at least $u_{j-1}q_j/\varepsilon$ dates in the block. Under (B1)--(B3) the geometric subdivision needs at most $\log_\varphi(u^*/\varepsilon)+2$ dates per block when $\varepsilon\le u^*$.
+\end{remark}
+
+\section{A lower bound for the balanced block totals}\label{sec:lower}
+
+\begin{proposition}[Lower bound with balanced totals]\label{prop:lower}
+Let a normalized game with $n\ge3$ players be given, three of them labelled $0,1,2$, with $L_j>0$ and $m_j>0$ for all $j$ and $A>1$. Let $j\in\{0,1,2\}$ with $u_{j-1}>0$, and put
+\[
+\rho_j=1+\frac{m_j}{u_{j-1}} .
+\]
+If a balanced three-block profile has regret at most $\varepsilon>0$ at every phase, then the number $M_j$ of dates of its block $j$ satisfies
+\[
+M_j\ \ge\ \log_{\rho_j}\Bigl(1+\frac{m_j\,q_j}{\varepsilon}\Bigr).
+\]
+\end{proposition}
+
+The assumptions on the profile are: its period consists of the three blocks, once each and in the order $0,1,2$; in block $j$ only player $j$ is active; the total of each block is the balanced total $q_j$; and the regret is at most $\varepsilon$ at every date of the period, not only at date $0$. Dates at which nobody is active are allowed. No outsider condition is needed.
+
+\begin{proof}
+Write $u=u_{j-1}$, $m=m_j$ and $\rho=\rho_j$, and let $c_0=0\le c_1\le\dots\le c_{M_j}=q_j$ be the masses of block $j$. Consider player $j-1$ at the $k$th date of the block. By Lemma~\ref{lem:values}, $V_{j-1}(j)=0$ and its value is $m\,c_{k-1}/(1-c_{k-1})$. By quitting at that date it receives $u(c_k-c_{k-1})/(1-c_{k-1})$. The regret is at least the difference (Lemma~\ref{lem:oneshot}(b)), so
+\[
+u(c_k-c_{k-1})-m\,c_{k-1}\le\varepsilon(1-c_{k-1})\le\varepsilon,\qquad\text{that is,}\qquad c_k\le\rho\,c_{k-1}+\frac{\varepsilon}{u} .
+\]
+By induction from $c_0=0$,
+\[
+c_k\le\frac{\varepsilon}{u}\cdot\frac{\rho^k-1}{\rho-1}=\frac{\varepsilon}{m}\,(\rho^k-1).
+\]
+For $k=M_j$ this gives $q_j\le(\varepsilon/m)(\rho^{M_j}-1)$, which is the claim.
+\end{proof}
+
+Summing over the blocks, a balanced three-block profile with regret at most $\varepsilon$ at every phase has period at least $\sum_j\log_{\rho_j}(1+m_jq_j/\varepsilon)$, where the sum is over the $j$ with $u_{j-1}>0$. Under (B3) with $u^*=\frac3{10}$ and $m_*=\frac9{10}$, the profile of Proposition~\ref{prop:upper} has period at most $3\log_4(\frac3{10\varepsilon})+6$ for $\varepsilon\le\frac3{10}$. Both bounds are of order $\log(1/\varepsilon)$; the bases differ ($\rho_j=5$ at the centres $\Gamma_n$, while the factor four works in the whole ball). Table~\ref{tab:tol} compares the numbers.
+
+\begin{remark}[Other block totals]\label{rem:free}
+Proposition~\ref{prop:lower} is a statement about the balanced totals, and it fails for three-block profiles with other totals. Take the three-player game $\Gamma_3$: $L_j=\frac{31}{10}$, $m_j=1$, $u_j=\frac14$, and reward $-1$ for a player who quits together with the player who beats it. The balanced totals are $q_j=\frac{21}{31}$, and $\rho_j=5$. With one date per block and the balanced totals, the regret at every phase is $\frac14\cdot\frac{21}{31}=\frac{21}{124}$: it is at most this by Proposition~\ref{prop:upper} with $u^*=\frac14$, $m_*=1$ and $N=0$, and at least this by Remark~\ref{rem:uniform}. Proposition~\ref{prop:lower} holds with equality, $5^1=1+\frac{21}{31}\big/\frac{21}{124}$.
+
+Now let each player quit with probability $\frac35$ in its block, again with one date per block. Let $x$, $y$ and $z$ be the values of a player at the opening of its own block, of the block of the player it beats, and of the block of the player who beats it. They satisfy $x=\frac25y$, $y=-\frac35+\frac25z$ and $z=\frac35\cdot\frac{31}{10}+\frac25x$, so $x=\frac4{65}$, $y=\frac2{13}$ and $z=\frac{49}{26}$. Let $x'$, $y'$, $z'$ be the suprema of the payoffs over all plans at the same three dates. By the recursion of part (c) of \MProp{} of \hyperlink{cite.atashbar2026}{Atashbar} (\hyperlink{cite.atashbar2026}{2026}), applied with each of the three dates as the starting date, they satisfy $x'=\max\{0,y'\}$, $y'=\max\{\frac3{20},-\frac35+\frac25z'\}$ and $z'=\max\{-\frac35,\frac{93}{50}+\frac25x'\}$. This system has exactly one solution, since going once around the period multiplies a difference of two solutions by at most $(\frac25)^2$. The solution is $x'=y'=\frac6{35}$ and $z'=\frac{27}{14}$. The regrets at the three dates are $x'-x=\frac{10}{91}$, $y'-y=\frac{8}{455}$ and $z'-z=\frac{4}{91}$, so the regret at every phase is $\frac{10}{91}<\frac{21}{124}$. For $\varepsilon=\frac{10}{91}$ the bound of Proposition~\ref{prop:lower} would require $5^{1}\ge1+\frac{21}{31}\cdot\frac{91}{10}=\frac{2221}{310}>7$.
+
+With the smaller total a player enters the block of the player it beats with the value $\frac2{13}$, which exceeds the payoff $\frac3{20}$ of quitting there; the price is that the active player gains by continuing. So the balanced totals need not minimize the regret among three-block profiles with a given number of dates. We have no lower bound for three-block profiles with free block totals.
+\end{remark}
+
+\section{Games without exact equilibrium}\label{sec:overlap}
+
+\subsection{The outsider condition in a tournament class}
+
+\begin{lemma}\label{lem:outsider}
+Let a tournament with a qualifying triangle $0\to1\to2\to0$ and a tournament class as in Section~\ref{sec:model} be given, with
+\begin{equation}\label{eq:alpha}
+L_->m_+\qquad\text{and}\qquad L_-\,(\alpha+\alpha^2)\ge m_+,\qquad\text{where }\alpha=\frac{m_-}{L_+}.
+\end{equation}
+Then every table of the class satisfies \textup{(B1)}, \textup{(B2)} and \textup{(B3)} with $u^*=u_+$ and $m_*=m_-$.
+\end{lemma}
+
+\begin{proof}
+In the class, $L_j=r_{j+1}(\{j\})\in[L_-,L_+]$ because $j$ beats $j+1$, and $m_j=-r_{j-1}(\{j\})\in[m_-,m_+]$ because $j-1$ beats $j$. So $a_j\ge L_-/m_+>1$ and $A>1$: (B1) holds. For (B3), let $j$ be a player of the triangle and $i\ne j$. If $j$ beats $i$, then $r_i(\{i,j\})\le-v_-<0$. If $i$ beats $j$, then $r_i(\{j\})\le-m_-$ and $r_i(\{i,j\})\le u_+$.
+
+For (B2), let $o$ be an outsider. Its rewards $r_o(\{j\})$ are in $[L_-,L_+]$ for the players $j$ of the triangle that beat it, and in $[-m_+,-m_-]$ for the others, of which there is at most one. If there is none, all three values in \eqref{eq:V} are positive. Otherwise let $r$ be the player of the triangle that $o$ beats. By \eqref{eq:V} and \eqref{eq:bal},
+\[
+(1-S)\,V_o(r)\ \ge\ -m_+\,q_r+L_-\bigl(s_rq_{r+1}+s_rs_{r+1}q_{r+2}\bigr)=q_r\Bigl[-m_++L_-\Bigl(\frac1{a_r}+\frac1{a_ra_{r+1}}\Bigr)\Bigr] .
+\]
+Since $a_j\le L_+/m_-$, we have $1/a_j\ge\alpha$, and the bracket is at least $L_-(\alpha+\alpha^2)-m_+\ge0$. So $V_o(r)\ge0$. Going backwards through the other two blocks, in which a player that beats $o$ is active, $V_o(r+2)=q_{r+2}\,r_o(\{r+2\})+s_{r+2}V_o(r)\ge0$ and $V_o(r+1)=q_{r+1}\,r_o(\{r+1\})+s_{r+1}V_o(r+2)\ge0$.
+\end{proof}
+
+\subsection{The theorem}
+
+For $n\ge3$ let
+\[
+\ell_n=3(n-2)+\frac1{10},\qquad r_n=\min\Bigl\{\frac1{50},\ \frac1{8\ell_n}\Bigr\},\qquad\eta_n=2r_n .
+\]
+Then $r_3=r_4=\frac1{50}$, and $r_n=\frac{5}{120n-236}$ for $n\ge5$.
+
+\begin{theorem}\label{thm:overlap}
+Let $n\ge3$, fix a tournament on $n$ players with a qualifying triangle, and let $\Gamma_n$ be the game of Section~\ref{sec:model} for this tournament. Let $\Gamma$ be a game within distance $r_n$ of $\Gamma_n$, in the supremum norm on all $n2^n$ raw entries. Then:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=2pt]
+\item $\Gamma$ has no exact Nash equilibrium in independent strategies;
+\item for every integer $N\ge0$, $\Gamma$ has a periodic profile, in independent strategies, with period at most $3(N+1)$ whose regret at every phase is at most
+\[
+\bigl(\tfrac14+\eta_n\bigr)\,4^{-N}\ \le\ \tfrac{29}{100}\,4^{-N}\ <\ \tfrac3{10}\,4^{-N} .
+\]
+\end{enumerate}
+Consequently, for every $\varepsilon\in(0,\frac3{10}]$ the game $\Gamma$ has a periodic profile with regret at most $\varepsilon$ at every phase and period at most $3\lceil\log_4\frac{3}{10\varepsilon}\rceil+3$.
+\end{theorem}
+
+Part (a) is Corollary~B, and part (b) is proved here. The profile of (b) is that of Proposition~\ref{prop:upper} on the qualifying triangle, with the factor four. It depends on $\Gamma$ through the balanced totals $q_j$, which \eqref{eq:q} gives in terms of six normalized rewards of $\Gamma$. The set of games in the theorem is a closed ball with nonempty interior in the space $\R^{n2^n}$ of raw entries.
+
+\begin{proof}
+(a) In a tournament with a qualifying triangle every player has an attacker (Section~\ref{sec:model}). Since $r_n\le\frac1{50}$, the game $\Gamma$ is within distance $\frac1{50}$ of $\Gamma_n$, and Corollary~B applies.
+
+(b) Write $\ell=\ell_n$ and $\eta=\eta_n$. Then $\eta\le\frac1{25}$ and $\eta\le\frac1{4\ell}$. The normalized entries of $\Gamma$ are within $\eta$ of those of $\Gamma_n$. So the normalized table of $\Gamma$ is in the tournament class with the intervals
+\begin{equation}\label{eq:box}
+L\in[\ell-\eta,\ell+\eta],\qquad m,v,t\in[1-\eta,1+\eta],\qquad u\in\bigl[\tfrac14-\eta,\tfrac14+\eta\bigr],\qquad w\in\bigl[\tfrac3{50}-\eta,\tfrac3{50}+\eta\bigr] .
+\end{equation}
+We verify \eqref{eq:alpha} for these intervals. First, $L_-=\ell-\eta\ge\frac{31}{10}-\frac1{25}>\frac{26}{25}\ge1+\eta=m_+$. Second, $\alpha=(1-\eta)/(\ell+\eta)$, and since $(\ell-\eta)/(\ell+\eta)\ge1-2\eta/\ell$,
+\[
+L_-\,\alpha=\frac{(\ell-\eta)(1-\eta)}{\ell+\eta}\ \ge\ (1-\eta)\Bigl(1-\frac{2\eta}{\ell}\Bigr)\ \ge\ 1-\eta-\frac{2\eta}{\ell} .
+\]
+Since $\eta\le\frac1{25}$ and $\ell\ge\frac{31}{10}$, we have $\eta/\ell\le\frac2{155}<\frac1{75}$, and therefore
+\[
+L_-\,\alpha^2=\frac1\ell\cdot\frac{(1-\eta/\ell)(1-\eta)^2}{(1+\eta/\ell)^2}\ \ge\ \frac1\ell\cdot\frac{\frac{74}{75}\bigl(\frac{24}{25}\bigr)^2}{\bigl(\frac{76}{75}\bigr)^2}=\frac{7992}{9025}\cdot\frac1\ell\ >\ \frac{3}{4\ell} .
+\]
+Adding the two bounds and using $\eta\le\frac1{4\ell}$ and $\ell>2$,
+\[
+L_-(\alpha+\alpha^2)-m_+\ >\ \frac{3}{4\ell}-2\eta\Bigl(1+\frac1\ell\Bigr)\ \ge\ \frac{3}{4\ell}-\frac{1}{2\ell}\Bigl(1+\frac1\ell\Bigr)=\frac1\ell\Bigl(\frac14-\frac1{2\ell}\Bigr)\ >\ 0 .
+\]
+By Lemma~\ref{lem:outsider}, $\Gamma$ satisfies (B1), (B2) and (B3) with $u^*=\frac14+\eta\le\frac{29}{100}$ and $m_*=1-\eta\ge\frac{24}{25}$. Then $1+m_*/u^*\ge1+\frac{96}{29}>4$, so the factor $\varphi=4$ is allowed in Proposition~\ref{prop:upper}, which gives the profile and the bound $u^*4^{-N}$. For the last statement take $N=\lceil\log_4\frac{3}{10\varepsilon}\rceil\ge0$.
+\end{proof}
+
+\begin{remark}[The two caps of the radius]\label{rem:radius}
+The cap $\frac1{50}$ is the radius of Corollary~B. The cap $\frac1{8\ell_n}$ is used for the outsider condition and binds from $n=5$ on. With $\eta=\frac1{25}$ the number $L_-(\alpha+\alpha^2)-m_+$ of \eqref{eq:alpha} is $\frac{60286}{5221225}>0$ for $n=5$ and $-\frac{100514}{9211225}<0$ for $n=6$, and it is negative for every $n\ge6$, because $L_-\alpha<1-\eta$ and $L_-\alpha^2<(1-\eta)^2/\ell_n\le\frac{576}{625}\cdot\frac{10}{121}<2\eta$. For $n\ge6$, radius $\frac1{50}$ and a tournament in which an outsider beats a player of the triangle, this number is attained as the bracket in the proof of Lemma~\ref{lem:outsider} at a corner of the ball. The outsider then has a negative value at the opening of the block of the player that it beats, while quitting at that date pays it a nonnegative amount; so the regret of the profile is at least the absolute value of that value for every $N$. The radii $r_n$ are what our inequalities reach; they are not sharp, because every inequality used here, including the margins of Table~\ref{tab:margins}, is strict.
+\end{remark}
+
+\paragraph{The conditions of Theorem~A on the box \eqref{eq:box}.} Part (a) needs only Corollary~B, but Theorem~A can also be applied to the box \eqref{eq:box} directly. This box is contained in the box of Corollary~B: since $\eta\le\frac1{25}$, the intervals of \eqref{eq:box} lie in $[\ell-\frac1{10},\ell+\frac1{10}]$, $[\frac9{10},\frac{11}{10}]$, $[\frac15,\frac3{10}]$ and $[\frac1{50},\frac1{10}]$, and for $\eta=\frac1{25}$ the last inclusion is an equality. Shrinking the intervals lowers $C$ and raises $\chi$, $\kappa$ and $L_-$, so the margins of (T1)--(T3) on the box \eqref{eq:box} are at least the margins $\frac{77}{230}$, $\frac{5n-12}{10}$ and $\frac{19}{10}(n-2)$ of Corollary~B. Their exact values are
+\[
+C=1+\eta,\qquad\chi=\frac{125-200\,\eta}{231},\qquad\kappa=\ell+1-2\eta-(n-2)\bigl(\tfrac54+2\eta\bigr),
+\]
+and Table~\ref{tab:margins} lists the margins for $n=3,\dots,6$, together with the number in \eqref{eq:alpha}. Also $w_-=\frac3{50}-\eta\ge\frac1{50}\ge0$ and $d_i\le-1+\eta<0$.
+
+\begin{table}[ht]
+\centering
+\caption{The box \eqref{eq:box}: margins of the conditions (T1)--(T3) of Theorem~A and of the condition \eqref{eq:alpha}. For $n=3$ there is no outsider and the last column is not needed.}\label{tab:margins}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{cccccc}
+\toprule
+$n$ & $\eta_n$ & $\dfrac{L_-\chi}{n-2}-C$ & $\kappa-(n-1)C$ & $L_--(n-2)m_+$ & $L_-(\alpha+\alpha^2)-m_+$\\
+\midrule
+$3$ & $\frac1{25}$ & $\frac{1963}{3850}$ & $\frac{61}{100}$ & $\frac{101}{50}$ & $\frac{111886}{616225}$\\
+$4$ & $\frac1{25}$ & $\frac{3809}{7700}$ & $\frac{31}{25}$ & $\frac{199}{50}$ & $\frac{131086}{2356225}$\\
+$5$ & $\frac5{182}$ & $\frac{684891}{1275274}$ & $\frac{3677}{1820}$ & $\frac{5451}{910}$ & $\frac{132464165}{3139028438}$\\
+$6$ & $\frac5{242}$ & $\frac{180193}{322102}$ & $\frac{1688}{605}$ & $\frac{4838}{605}$ & $\frac{445030715}{13013039138}$\\
+\midrule
+Corollary~B & & $\frac{77}{230}$ & $\frac{5n-12}{10}$ & $\frac{19}{10}(n-2)$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Tournaments with a qualifying triangle]\label{rem:count}
+A tournament has at most one qualifying triangle. Indeed, let $D\ne D'$ be two of them, and let $k\in\{1,2,3\}$ be the number of players of $D'$ outside $D$. Each of these is beaten by at least two players of $D$, and a common player beats exactly one player of $D'$. For $k=2,3$ this directs at least $3k-3$ of the $k^2$ pairs between $D\setminus D'$ and $D'\setminus D$ towards $D'\setminus D$, and by symmetry as many towards $D\setminus D'$; but $2(3k-3)>k^2$. For $k=1$, with common players $a\to b$, only $b$ among them beats the outside player of either triangle, so each of the two outside players would have to beat the other.
+
+Hence the number of tournaments on $n$ labelled players with a qualifying triangle is $2\binom n3\,4^{\,n-3}\,2^{\binom{n-3}{2}}$: choose the triangle and its direction, for each outsider the players of the triangle that beat it (all three, or two of the three), and the directions among the outsiders. The number of tournaments in which every player has an attacker is $2^{\binom n2}-n\,2^{\binom{n-1}{2}}$, because at most one player has no attacker. For $n=4$ both numbers are $32$. Since a qualifying triangle gives every player an attacker, Theorem~\ref{thm:overlap} then covers every four-player tournament to which Theorem~A applies. For $n=5$ the numbers are $640$ and $704$: some tournaments to which Theorem~A applies have no qualifying triangle.
+\end{remark}
+
+\section{Examples}\label{sec:examples}
+
+\begin{proposition}[Exact regret at the centre]\label{prop:midpoint}
+Let $n\ge3$, fix a tournament with a qualifying triangle and consider $\Gamma_n$. The balanced totals are $q_j=1-1/\ell_n$. For every integer $N\ge1$ the profile of Proposition~\ref{prop:upper} with the factor $\varphi=4$ has exactly $N+1$ dates in every block and its regret at every phase is exactly $\frac14\,4^{-N}=4^{-(N+1)}$. For $N=0$ the regret is $\frac14(1-1/\ell_n)$.
+\end{proposition}
+
+\begin{proof}
+Here $a_j=\ell_n$ and $A=\ell_n^3$, so $q_j=(1-\ell_n^{-3})/(1+\ell_n^{-1}+\ell_n^{-2})=1-1/\ell_n\ge\frac{21}{31}$. Lemma~\ref{lem:outsider} applies with intervals that are points: $L_\pm=\ell_n>1=m_\pm$, $\alpha=1/\ell_n$ and $L_-(\alpha+\alpha^2)=1+1/\ell_n\ge1$. So (B1)--(B3) hold with $u^*=\frac14$ and $m_*=1$, and the factor $4\le1+m_*/u^*=5$ is allowed. Proposition~\ref{prop:upper} gives regret at most $\frac14\min\{q_j,4^{-N}\}$, which is $\frac14\,4^{-N}$ for $N\ge1$ since $q_j>\frac14$. Conversely, at the opening of block $j$ the player $j-1$ has value zero and receives $\frac14c_{j,1}=\frac14\min\{q_j,4^{-N}\}$ by quitting, so the regret is at least this number (Lemma~\ref{lem:oneshot}(b)). Finally $4^{\,k-1-N}\le\frac14<q_j$ for $k\le N$, so $M_j=N+1$.
+\end{proof}
+
+For four players, $\ell_4=\frac{61}{10}$ and $q_j=\frac{51}{61}$. With $N=15$ the profile at $\Gamma_4$ has period $48$ and regret exactly $4^{-16}=1/4294967296$ at every phase.
+
+\begin{table}[ht]
+\centering
+\caption{Periods for regret at most $\varepsilon$ at every phase. Second column: bound of Theorem~\ref{thm:overlap} for every game of the ball. Other columns: balanced three-block profiles at $\Gamma_4$.}\label{tab:tol}
+\begin{tabular}{cccc}
+\toprule
+$\varepsilon$ & every game of the ball & $\Gamma_4$, factor $4$ & $\Gamma_4$, lower bound\\
+\midrule
+$10^{-3}$ & $18$ & $15$ & $15$\\
+$10^{-6}$ & $33$ & $30$ & $27$\\
+$10^{-9}$ & $48$ & $45$ & $39$\\
+$10^{-12}$ & $63$ & $60$ & $54$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:tol} gives, for four tolerances, the smallest $N$ with $\frac3{10}4^{-N}\le\varepsilon$ and the period bound $3(N+1)$ of Theorem~\ref{thm:overlap}, which holds for every game of the ball and every $n$; the period of the profile of Proposition~\ref{prop:midpoint} at $\Gamma_4$ for the smallest $N$ that reaches the tolerance; and the lower bound of Proposition~\ref{prop:lower} at $\Gamma_4$, which is three times the smallest integer $M$ with $5^M\ge1+\frac{51}{61\,\varepsilon}$. All entries are obtained in integer arithmetic. The numbers in the last two columns concern balanced three-block profiles at $\Gamma_4$. They are not claimed to be minima over all periodic profiles, and by Remark~\ref{rem:free} the balanced totals need not be optimal even among three-block profiles.
+
+For comparison, by Remark~\ref{rem:uniform} a balanced profile at $\Gamma_4$ with equal increments of the mass needs at least $\frac{51}{244\,\varepsilon}$ dates per block, which is more than $2\cdot10^{8}$ for $\varepsilon=10^{-9}$.
+
+\section{Limits}\label{sec:limits}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Part (a) of Theorem~\ref{thm:overlap} is not proved in this paper. It is \MCor{} of \hyperlink{cite.atashbar2026}{Atashbar} (\hyperlink{cite.atashbar2026}{2026}), which rests on \MThm{} there.
+\item The existence of approximate equilibria is not new for three players (\hyperlink{cite.solan1999}{Solan}, \hyperlink{cite.solan1999}{1999}), nor for the escape games of \hyperlink{cite.simon2007}{Simon} (\hyperlink{cite.simon2007}{2007}); we have not determined which games of our balls are escape games. For four players and exact tournament rewards for a lone quit, turn-taking by a cyclic triple is described in the note cited in Section~\ref{sec:lit}. What is proved here is the explicit profile, its period and its regret.
+\item Proposition~\ref{prop:lower} is a lower bound for three-block profiles with the balanced block totals and with the regret taken at every phase. It is not a lower bound over all strategies, over all periodic profiles, or over three-block profiles with other totals (Remark~\ref{rem:free}), and we do not determine the smallest period for a given regret.
+\item The radii $r_n$ are not sharp, and they decrease like $1/(24n)$. The constants $\frac3{10}$, $\frac9{10}$ and the factor four are one choice.
+\item Theorem~\ref{thm:overlap} needs a qualifying triangle. For five players some tournaments to which Theorem~A applies have none (Remark~\ref{rem:count}), and for them we make no statement.
+\item The profiles are in independent strategies, and the regret is measured against unilateral deviations.
+\end{itemize}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} The following statements are proved in the text: Lemmas~\ref{lem:balance}, \ref{lem:values}, \ref{lem:oneshot} and~\ref{lem:outsider}, Propositions~\ref{prop:upper}, \ref{prop:lower} and~\ref{prop:midpoint}, Corollary~\ref{cor:solan}, part (b) of Theorem~\ref{thm:overlap}, and Remarks~\ref{rem:zero}, \ref{rem:where}, \ref{rem:uniform}, \ref{rem:free}, \ref{rem:radius} and~\ref{rem:count}. Part (a) of Theorem~\ref{thm:overlap} is \MCor{} of \hyperlink{cite.atashbar2026}{Atashbar} (\hyperlink{cite.atashbar2026}{2026}); Theorem~A and Corollary~B are quoted from that paper and are not proved here, and Remark~\ref{rem:free} uses part (c) of its \MProp. The statement that $G_\varepsilon$ has no exact equilibrium for every $\varepsilon\in(0,1)$ is also quoted from that paper. The numbers in Remarks~\ref{rem:radius} and~\ref{rem:count} and in Tables~\ref{tab:margins} and~\ref{tab:tol} are finite arithmetic in exact rational numbers or integers; they are stated in the text and can be checked by hand. No statement rests on floating-point computation, and there is no conjecture.
+
+\textbf{Limits:} In short (Section~\ref{sec:limits}): the nonexistence of exact equilibria is taken from the companion paper; approximate equilibria were known to exist for three players; the lower bound holds only for three-block profiles with the balanced block totals; the radii are not sharp; and tournaments without a qualifying triangle are not covered.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs and their saved outputs are at \url{https://github.com/tatashbar/tournament-quitting-games-logarithmic-period}. Appendix~\ref{app:code} lists the programs and what each covers, and the file \texttt{code/README.md} gives the command of each.\par}
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{akrs2024}
+G. Ashkenazi-Golan, I. Krasikov, C. Rainer, and E. Solan.
+\newblock Absorption paths and equilibria in quitting games.
+\newblock \emph{Mathematical Programming}, 203\penalty0 (1--2):\penalty0
+  735--762, 2024.
+\newblock \doi{10.1007/s10107-022-01807-6}.
+
+\bibitem{akrs2026}
+G. Ashkenazi-Golan, I. Krasikov, C. Rainer, and E. Solan.
+\newblock The {APS} approach for undiscounted quitting games.
+\newblock \emph{International Journal of Game Theory}, 55\penalty0 (1), article
+  19, 2026.
+\newblock \doi{10.1007/s00182-026-00982-6}.
+
+\bibitem{atashbar2026}
+T. Atashbar.
+\newblock A finite certificate for exact-equilibrium nonexistence in cyclic
+  quitting games.
+\newblock Version v1.0, 10 December 2026.
+\newblock \url{https://github.com/tatashbar/quitting-games-nonexistence-certificate}.
+\newblock \doi{10.5281/zenodo.25037247}.
+
+\bibitem{bit2024}
+S. Bose, R. Ibsen-Jensen, and P. Totzke.
+\newblock Bounded-memory strategies in partial-information games.
+\newblock arXiv:2405.09406, version 1, 15 May 2024.
+\newblock \url{https://arxiv.org/abs/2405.09406v1}.
+
+\bibitem{cowgill2026}
+B. Cowgill.
+\newblock Uniform {Nash} payoff in quitting games with planar singleton rewards.
+\newblock Manuscript with Lean formalization, GitHub repository
+  bocowgill/planar-quitting-games, file PROOF.md at commit 08c9bed, 27 November
+  2026.
+\newblock \url{https://github.com/bocowgill/planar-quitting-games}.
+
+\bibitem{ftv1997}
+J. Flesch, F. Thuijsman, and O.~J. Vrieze.
+\newblock Cyclic {Markov} equilibria in stochastic games.
+\newblock \emph{International Journal of Game Theory}, 26\penalty0
+  (3):\penalty0 303--314, 1997.
+\newblock \doi{10.1007/BF01263273}.
+
+\bibitem{gershuni2026}
+E. Gershuni.
+\newblock {UniformEquilibrium}: a {Lean} development on uniform equilibrium in
+  stochastic games.
+\newblock GitHub repository elazarg/UniformEquilibrium, note ``Fin4
+  integral-tournament fibres have a balanced singleton uniform payoff or a
+  homogeneous obstruction'' in the folder math/formalized, commit 61bf457,
+  2 October 2026.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{simon2007}
+R.~S. Simon.
+\newblock The structure of non-zero-sum stochastic games.
+\newblock \emph{Advances in Applied Mathematics}, 38\penalty0 (1):\penalty0
+  1--26, 2007.
+\newblock \doi{10.1016/j.aam.2006.07.002}.
+
+\bibitem{solan1999}
+E. Solan.
+\newblock Three-player absorbing games.
+\newblock \emph{Mathematics of Operations Research}, 24\penalty0 (3):\penalty0
+  669--698, 1999.
+\newblock \doi{10.1287/moor.24.3.669}.
+
+\bibitem{solan2001}
+E. Solan.
+\newblock The dynamics of the {Nash} correspondence and $n$-player stochastic
+  games.
+\newblock \emph{International Game Theory Review}, 3\penalty0 (4):\penalty0
+  291--299, 2001.
+\newblock \doi{10.1142/S0219198901000488}.
+
+\bibitem{sv2001}
+E. Solan and N. Vieille.
+\newblock Quitting games.
+\newblock \emph{Mathematics of Operations Research}, 26\penalty0 (2):\penalty0
+  265--285, 2001.
+\newblock \doi{10.1287/moor.26.2.265.10549}.
+
+\bibitem{sv2003}
+E. Solan and N. Vieille.
+\newblock Quitting games -- {An} example.
+\newblock \emph{International Journal of Game Theory}, 31\penalty0
+  (3):\penalty0 365--381, 2003.
+\newblock \doi{10.1007/s001820200125}.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Programs}\label{app:code}
+
+The programs are in Python (version 3.10 or newer, standard library only, exact rational arithmetic) and are in the folder \texttt{code} of the repository named in Section~\ref{sec:how}; the outputs of the four programs that print results are saved as \texttt{code/outputs/<program>.txt}. No proof in this paper depends on a program. The programs for Theorem~A and Corollary~B are in the repository of \hyperlink{cite.atashbar2026}{Atashbar} (\hyperlink{cite.atashbar2026}{2026}).
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]\raggedright
+\item \texttt{triangle\_profile.py}: for $n=3,4,5,7$ a tournament with a qualifying triangle, the game $\Gamma_n$ and two points on the boundary of the ball, with $N=5$ and $N=15$. In each of these $24$ cases: the balanced totals, Lemmas~\ref{lem:balance} and~\ref{lem:values}(a), and the profile of Proposition~\ref{prop:upper}.
+\item \texttt{triangle\_examples.py}: the exact regret of these $24$ profiles at every phase and for every player, each at most $\frac3{10}4^{-N}$; at $\Gamma_4$ with $N=15$, period $48$ and regret $4^{-16}$.
+\item \texttt{periodic\_regret.py}: the exact regret of a periodic profile, by \MProp{} of \hyperlink{cite.atashbar2026}{Atashbar} (\hyperlink{cite.atashbar2026}{2026}); the same file as in the repository of that paper, used by \texttt{triangle\_examples.py}.
+\item \texttt{triangle\_regret\_check.py}: a second computation of the regrets, with separate code, for the $24$ four-player tournaments in which every player has an attacker and a victim, at four points of the ball, with $N=15$.
+\item \texttt{paper\_numbers.py}: every number stated in the paper, each next to the stated value. This includes the constants in the proof of Theorem~\ref{thm:overlap}, Remarks~\ref{rem:free} and~\ref{rem:radius}, Tables~\ref{tab:margins} and~\ref{tab:tol}, Corollary~\ref{cor:solan} and Proposition~\ref{prop:lower} on samples, the counts of Remark~\ref{rem:count} by enumeration for $n=3,\dots,6$ (for four players $32=24+8$; in the $8$ tournaments the outsider is beaten by all three players of the triangle), and Proposition~\ref{prop:midpoint} for every tournament with a qualifying triangle for $n=3,4,5$.
+\end{itemize}
+
+\end{document}
