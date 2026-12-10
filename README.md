@@ -1,11 +1,26 @@
 # Logarithmic-Period Approximation in Tournament Quitting Games
 
-Tohid Atashbar. Version v1.1, 10 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.2, 10 December 2026. Not yet peer reviewed.
+
+Series. This paper is Part 2 of a series on undiscounted quitting games. Part 1:
+[A Finite Certificate for Exact-Equilibrium Nonexistence in Cyclic Quitting Games](https://github.com/tatashbar/quitting-games-nonexistence-certificate),
+doi:10.5281/zenodo.25037246. Part 3:
+[Game 201/2: Exact Nonexistence and the Unattained Zero-Regret Infimum](https://github.com/tatashbar/quitting-game-201-2-exact-nonexistence),
+doi:10.5281/zenodo.25059070. Part 4:
+[Robust Nonattainment of Nash Equilibrium in a Four-Player Quitting Game](https://github.com/tatashbar/quitting-game-robust-nonattainment),
+doi:10.5281/zenodo.25067942. Three further parts are in preparation: a note on finite-horizon bounds for the
+regret, a paper on logarithmic periods and an exact equilibrium boundary in cyclic games, and a paper on
+approximate equilibria in fifteen four-player games. Each part can be read on its own. The current list of
+parts, with a link to the repository of each (paper, programs and saved outputs), is at
+https://github.com/tatashbar/tatashbar/blob/main/REPOSITORIES.md (section Quitting games).
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25039623 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.25059781 . Version 1.0: https://doi.org/10.5281/zenodo.25039624 .
 
 Changes from version 1.0. Version 1.1 adds the credit to the earlier note named in the summary below: in three
 places of Section 2 of the paper and in the reference list. No statement, proof, number or program was changed.
+
+Changes from version 1.1. A footnote on the title names the series of which this paper is a part and the other
+parts. No statement, proof, number or program was changed.
 
 
 ## What this is
