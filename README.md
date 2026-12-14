@@ -1,6 +1,6 @@
 # Logarithmic-Period Approximation in Tournament Quitting Games
 
-Tohid Atashbar. Version v1.2, 10 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.3, 14 December 2026. Not yet peer reviewed.
 
 Series. This paper is Part 2 of a series on undiscounted quitting games. Part 1:
 [A Finite Certificate for Exact-Equilibrium Nonexistence in Cyclic Quitting Games](https://github.com/tatashbar/quitting-games-nonexistence-certificate),
@@ -34,6 +34,11 @@ places of Section 2 of the paper and in the reference list. No statement, proof,
 Changes from version 1.1. A footnote on the title names the series of which this paper is a part and the other
 parts. No statement, proof, number or program was changed.
 
+Changes from version 1.2. The passages on the existence of approximate equilibria, in the abstract (one changed
+sentence), in Sections 1, 2 and 9 and in the last section of the paper, now mention a theorem of Schiffner (2026),
+which gives approximate equilibria in every quitting game. The reference list has three new entries. No
+theorem, proof, number or program was changed.
+
 
 ## What this is
 
@@ -63,7 +68,8 @@ at most epsilon^(N+1)/(1+epsilon)^N with period at most 3(N+1). Within the three
 balanced block totals, the number of dates must grow logarithmically.
 
 Limits. The nonexistence of exact equilibria is taken from the companion paper and is not proved again. The
-existence of approximate equilibria is not what is new: for three players it is a theorem of Solan (1999). What
+existence of approximate equilibria is not what is new: for three players it is a theorem of Solan (1999), and a
+later theorem of Schiffner (2026) gives it for every quitting game. What
 is proved is the explicit profile, its period and its regret. The lower bound holds only for three-block
 profiles with the balanced block totals and with the regret taken at every phase; it is not a lower bound over
 all strategies or over all periodic profiles, and an example in the paper (regret 10/91 against 21/124) shows
